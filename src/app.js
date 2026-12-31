@@ -120,18 +120,9 @@ const find=()=>`<section class="find"><div class="wrap two">
   <iframe title="Map of Abdullahi Bayero Road, Fagge, Kano" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(cfg.address)}&z=15&output=embed"></iframe></div></section>`;
 
 const head=(h,p)=>`<section class="pagehead"><div class="wrap"><h1>${h}</h1>${p?`<p ${p[0]==='#'?'id="count" aria-live="polite"':''}>${p[0]==='#'?'':p}</p>`:''}</div></section>`;
-/* featured car: the visitor picks which one */
-let spot=0;
-const spotCars=()=>cars.filter(c=>!c.sold&&c.photos[0]).slice(0,4);
-function spotlight(){
-  const l=spotCars();if(!l.length)return '';spot=Math.min(spot,l.length-1);const c=l[spot];
-  return `<section class="spot"><div class="wrap"><h2>Take a closer look</h2><div class="stage">
-    <a class="shot" href="#/car/${c.id}">${pic(c)}</a>
-    <div class="say"><h3>${esc(c.make)} ${esc(c.model)}</h3><p>${esc(c.note)}</p>
-      <dl>${[['Year',c.year],['Engine',c.engine||'Ask us'],['Fuel',c.fuel],['Price',naira(c.price)+(c.sample?' (sample)':'')]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      <div class="row"><a class="btn red" href="${ask(c)}" target="_blank" rel="noopener">${WA}Ask about this car</a><a class="btn glass" href="#/car/${c.id}">All photos</a></div></div></div>
-    <div class="choose" role="group" aria-label="Choose a car">${l.map((x,i)=>`<button data-spot="${i}" aria-pressed="${i===spot}">${pic(x)}<span>${esc(x.model)}</span></button>`).join('')}</div></div></section>`;
-}
+const CHECKS=[['Papers','Ask to see the papers and match them with the car.'],['Engine','Start it cold. Listen, and look for smoke or leaks.'],['Body','Walk round in daylight. Look for repainting and rust.'],['Test drive','Try the brakes, gears, steering and air conditioner.']];
+const checks=()=>`<section class="checks"><div class="wrap two"><div class="reveal"><h2>Check before you pay</h2><p class="lead">Tick each one as you go when you visit us.</p></div>
+  <ul>${CHECKS.map(([t,d])=>`<li class="reveal"><label><input type="checkbox"><span><b>${t}</b>${d}</span></label></li>`).join('')}</ul></div></section>`;
 const brands=()=>`<section class="brands"><div class="wrap"><h2 class="reveal">Shop by brand</h2><div class="marks">${[...new Set(cars.filter(c=>!c.sold).map(c=>c.make))].sort().map(m=>`<button data-make="${esc(m)}"><strong>${esc(m)}</strong><span>${cars.filter(c=>c.make===m&&!c.sold).length} in stock</span></button>`).join('')}</div></div></section>`;
 const QA=[['How much are the cars?','Where a price is not shown, send us a WhatsApp message about the car and ask.'],
   ['Can I see the car before paying?','Yes. Come to Abdullahi Bayero Road in Fagge, check the car, drive it and look at its papers.'],
@@ -160,8 +151,8 @@ const aboutPage=()=>`${head('About S Fagge Motors','Brand new, foreign used and 
 function home(){
   const stock=cars.filter(c=>!c.sold);
   return `${hero()}
-  <section class="floor"><div class="wrap"><div class="head reveal"><h2>Cars in stock</h2><a class="link" href="#/cars">See all ${stock.length}</a></div>${grid(stock.slice(0,6))}</div></section>
-  ${spotlight()}
+  <section class="floor"><div class="wrap"><div class="head reveal"><h2>Cars in stock</h2></div>${grid(stock.slice(0,3))}<p class="all"><a class="btn dark" href="#/cars">View all ${stock.length} cars</a></p></div></section>
+  ${checks()}
   <section><div class="wrap"><h2 class="reveal">Shop by type</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map(t=>{const c=[...cars].reverse().find(x=>x.type===t&&x.photos[0]);return `<button class="kind reveal" data-type="${t}">${c?pic(c):''}<strong>${PLURAL[t]}</strong><span>${stock.filter(x=>x.type===t).length} in stock</span></button>`}).join('')}</div></div></section>
   ${brands()}${aboutBlock()}${steps()}${faq()}${enquiry()}${find()}`;
 }
@@ -212,34 +203,53 @@ function compare(){
 }
 
 /* ---------- staff dashboard ---------- */
-const login=()=>`<div class="login"><form class="box" data-form="login">${logo()}<h1>Staff sign in</h1>
+const login=()=>`<div class="login"><form class="box" data-form="login">${logo()}<div><h1>Welcome back</h1><p>Sign in to manage your cars.</p></div>
   <label>Email<input type="email" name="email" required autocomplete="username"></label>
   <label>Password<input type="password" name="pw" required minlength="4" autocomplete="current-password"></label>
-  <button class="btn dark">Sign in</button><a href="#/">Back to website</a></form></div>`;
+  <button class="btn red">Sign in</button><a href="#/">Back to website</a></form></div>`;
+const money=n=>n>=1e9?'₦'+(n/1e9).toFixed(1)+'bn':n?'₦'+(n/1e6).toFixed(1)+'m':'None yet';
+const bars=(title,list)=>{const max=Math.max(1,...list.map(x=>x[1]));return `<div class="panel"><h2>${title}</h2>${list.map(([n,v])=>`<div class="bar-row"><span>${n}</span><i><b style="width:${v/max*100}%"></b></i><em>${v}</em></div>`).join('')}</div>`};
+const lead=(l,n)=>`<article class="lead-card ${l.done?'done':''}"><div class="who-row"><i aria-hidden="true">${esc(String(l.name).trim().charAt(0).toUpperCase()||'?')}</i><div><b>${esc(l.name)}</b><small>${esc(l.phone)}</small></div><span class="tag">${l.done?'Followed up':'Waiting'}</span></div>
+  <p>${esc(l.text)}</p><small>${esc(l.at)}</small><div class="row"><a class="btn sm green" href="https://wa.me/${intl(l.phone).slice(1)}" target="_blank" rel="noopener">${WA}Reply</a><a class="btn sm line" href="${tel(l.phone)}">Call</a><button class="btn sm line" data-done="${n}">${l.done?'Mark waiting':'Mark followed up'}</button><button class="btn sm danger" data-del-lead="${n}">Delete</button></div></article>`;
+const none='<div class="panel quiet"><h2>No enquiries yet</h2><p>Requests sent from this device will show here.</p></div>';
 function admin(p){
   if(!inside)return login();
-  const tab=p[1]||'overview', fresh=leads.filter(l=>!l.done).length;
+  const tab=p[1]||'overview', fresh=leads.filter(l=>!l.done).length, stock=cars.filter(c=>!c.sold);
+  const top=(t,sub,btn=true)=>`<div class="adm-top"><div><h1>${t}</h1><p>${sub}</p></div>${btn?'<a class="btn red" href="#/admin/new">Add a car</a>':''}</div>`;
   let h='';
   if(tab==='overview'){
-    const stock=cars.filter(c=>!c.sold), value=stock.reduce((s,c)=>s+ +c.price,0);
-    const stat=(n,v,to)=>`<a class="stat" href="#/admin/${to}"><strong>${v}</strong><span>${n}</span></a>`;
-    h=`<div class="head"><h1>Today</h1><a class="btn red" href="#/admin/new">Add a car</a></div><div class="stats">${stat('Cars for sale',stock.length,'cars')}${stat('Cars sold',cars.length-stock.length,'cars')}${stat('Enquiries waiting',fresh,'enquiries')}${stat('Total of listed prices',value?'₦'+(value/1e6).toFixed(1)+'m':'None yet','cars')}</div>`;
+    const hr=new Date().getHours(), value=stock.reduce((t,c)=>t+ +c.price,0);
+    const stat=(cls,n,v,to,note='')=>`<a class="stat ${cls}" href="#/admin/${to}"><span>${n}</span><strong>${v}</strong><small>${note}</small></a>`;
+    h=`${top(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',new Date().toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'long'}))}
+    <div class="stats">${stat('a','Cars for sale',stock.length,'cars')}${stat('b','Enquiries waiting',fresh,'enquiries')}${stat('','Cars sold',cars.length-stock.length,'cars')}${stat('','Listed value',money(value),'cars',stock.some(c=>c.sample)?'Includes sample prices':'')}</div>
+    <div class="panels">${bars('Cars by type',TYPES.map(t=>[t==='Minivan'?'Family van':t,stock.filter(c=>c.type===t).length]))}${bars('Cars by brand',[...new Set(stock.map(c=>c.make))].map(m=>[esc(m),stock.filter(c=>c.make===m).length]).sort((a,b)=>b[1]-a[1]))}</div>
+    <h2 class="sub-h">Latest enquiries</h2><div class="cards">${leads.slice(0,3).map(lead).join('')||none}</div>`;
   }
-  if(tab==='cars')h=`<div class="head"><h1>Cars</h1><a class="btn red" href="#/admin/new">Add a car</a></div>${cars.map(c=>`<div class="item"><div class="mini">${pic(c)}</div><div class="grow"><b>${esc(title(c))}</b><br>${naira(c.price)}${c.sold?' (sold)':''}</div><div class="row"><a class="btn sm dark" href="#/admin/edit/${c.id}">Edit</a><button class="btn sm line" data-sold="${c.id}">${c.sold?'Mark available':'Mark sold'}</button><button class="btn sm danger" data-del="${c.id}">Delete</button></div></div>`).join('')||'<p>No cars yet.</p>'}`;
+  if(tab==='cars')h=`${top('Cars',`${stock.length} for sale, ${cars.length-stock.length} sold`)}<input class="search" type="search" data-aq placeholder="Search your cars" aria-label="Search your cars">
+    <div class="cards">${cars.map(c=>`<article class="stock" data-name="${esc(title(c).toLowerCase())}"><div class="shot">${pic(c)}<span class="tag ${c.sold?'sold':''}">${c.sold?'Sold':'For sale'}</span></div>
+      <div class="body"><h3>${esc(c.make)} ${esc(c.model)}</h3><p>${c.year}, ${naira(c.price)}${c.sample?' (sample)':''}</p>
+      <div class="row"><a class="btn sm dark" href="#/admin/edit/${c.id}">Edit</a><button class="btn sm line" data-sold="${c.id}">${c.sold?'Mark available':'Mark sold'}</button><button class="btn sm danger" data-del="${c.id}">Delete</button></div></div></article>`).join('')||'<p>No cars yet.</p>'}</div>`;
   if(tab==='new'||tab==='edit'){
     const c=car(p[2])||{make:'',model:'',year:2016,price:'',type:'Sedan',cond:'',km:'',gear:'Automatic',fuel:'Petrol',engine:'',color:'',photos:[],note:''};
     photos=[...c.photos];
     const i=(n,l,t='text',x='')=>`<label>${l}<input name="${n}" type="${t}" value="${esc(c[n]||'')}" ${x}></label>`;
     const s=(n,l,a,all)=>`<label>${l}<select name="${n}">${opts(a,c[n],all)}</select></label>`;
-    h=`<h1>${c.id?'Edit car':'Add a car'}</h1><form class="box fields" data-form="car" data-car="${c.id||''}">${i('make','Brand','text','required')}${i('model','Model','text','required')}${i('year','Year','number','required min="1990" max="'+(new Date().getFullYear()+1)+'"')}${i('price','Price in naira','number','min="0" placeholder="Blank shows Ask for price"')}${s('type','Type',TYPES)}${s('cond','Condition',CONDS,'Not stated')}${i('km','Mileage (km)','number','min="0"')}${s('gear','Gearbox',['Automatic','Manual'])}${s('fuel','Fuel',['Petrol','Diesel','Hybrid'])}${i('engine','Engine')}${i('color','Colour')}
-      <label class="full">Photos, up to 5<input type="file" accept="image/*" multiple id="up"></label><div class="thumbs full" id="prev"></div>
-      <label class="full">Short note<textarea name="note" rows="3">${esc(c.note)}</textarea></label><div class="row full"><button class="btn red">Save car</button><a class="btn line" href="#/admin/cars">Cancel</a></div></form>`;
+    h=`${top(c.id?'Edit car':'Add a car',c.id?esc(title(c)):'Fill in what you know. You can add the rest later.',false)}<form data-form="car" data-car="${c.id||''}">
+      <fieldset class="panel fields"><legend>The car</legend>${i('make','Brand','text','required')}${i('model','Model','text','required')}${i('year','Year','number','required min="1990" max="'+(new Date().getFullYear()+1)+'"')}${s('type','Type',TYPES)}${i('price','Price in naira','number','min="0" placeholder="Blank shows Ask for price"')}${s('cond','Condition',CONDS,'Not stated')}</fieldset>
+      <fieldset class="panel fields"><legend>Details</legend>${i('km','Mileage (km)','number','min="0"')}${s('gear','Gearbox',['Automatic','Manual'])}${s('fuel','Fuel',['Petrol','Diesel','Hybrid'])}${i('engine','Engine')}${i('color','Colour')}<label class="full">Short note<textarea name="note" rows="3">${esc(c.note)}</textarea></label></fieldset>
+      <fieldset class="panel"><legend>Photos</legend><label class="drop">Choose up to 5 photos<input type="file" accept="image/*" multiple id="up"></label><div class="thumbs" id="prev"></div></fieldset>
+      <div class="row"><button class="btn red">Save car</button><a class="btn line" href="#/admin/cars">Cancel</a></div></form>`;
   }
-  if(tab==='enquiries')h=`<h1>Enquiries</h1>${leads.map((l,n)=>`<div class="item"><div class="grow"><b>${esc(l.name)}</b>, ${esc(l.phone)}<br>${esc(l.text)}<br><small>${esc(l.at)}</small></div><div class="row"><a class="btn sm dark" href="${tel(l.phone)}">Call</a><a class="btn sm line" href="https://wa.me/${intl(l.phone).slice(1)}" target="_blank" rel="noopener">WhatsApp</a><button class="btn sm line" data-done="${n}">${l.done?'Followed up':'Mark followed up'}</button><button class="btn sm danger" data-del-lead="${n}">Delete</button></div></div>`).join('')||'<p>No enquiries yet. Requests from the website show here.</p>'}`;
-  if(tab==='settings')h=`<h1>Settings</h1><form class="box fields" data-form="cfg">${[['phone','Phone number'],['wa','WhatsApp number, starting 234'],['address','Address']].map(([k,l])=>`<label class="${k==='address'?'full':''}">${l}<input name="${k}" value="${esc(cfg[k])}" required></label>`).join('')}<label>CEO name<input name="ceo" value="${esc(cfg.ceo||'')}"></label><label>CEO photo<input type="file" accept="image/*" id="ceoUp"></label><label class="full">Message from the CEO<textarea name="ceoMsg" rows="3">${esc(cfg.ceoMsg||'')}</textarea></label><div class="full"><button class="btn red">Save changes</button></div></form>`;
+  if(tab==='enquiries')h=`${top('Enquiries',fresh?`${fresh} waiting for a reply`:'Nothing waiting',false)}<div class="cards">${leads.map(lead).join('')||none}</div>`;
+  if(tab==='settings'){
+    const f=(k,l,x='')=>`<label class="${x}">${l}<input name="${k}" value="${esc(cfg[k]||'')}" ${k==='ceo'?'':'required'}></label>`;
+    h=`${top('Settings','Your contact details and CEO',false)}<form data-form="cfg">
+      <fieldset class="panel fields"><legend>Contact</legend>${f('phone','Phone number')}${f('wa','WhatsApp number, starting 234')}${f('address','Address','full')}</fieldset>
+      <fieldset class="panel fields"><legend>CEO</legend>${f('ceo','CEO name')}<label>CEO photo<input type="file" accept="image/*" id="ceoUp"></label><label class="full">Message from the CEO<textarea name="ceoMsg" rows="3">${esc(cfg.ceoMsg||'')}</textarea></label></fieldset>
+      <div class="row"><button class="btn red">Save changes</button></div></form>`;
+  }
   const at=tab==='new'||tab==='edit'?'cars':tab;
-  return `<div class="adm"><header><div class="wrap bar">${logo()}<a href="#/">View website</a></div>
-    <nav class="wrap tabs" aria-label="Dashboard">${[['overview','Overview'],['cars','Cars'],['enquiries','Enquiries'+(fresh?` (${fresh})`:'')],['settings','Settings']].map(([k,n])=>`<a href="#/admin/${k}" ${at===k?'aria-current="page"':''}>${n}</a>`).join('')}</nav></header><main class="wrap">${h}</main></div>`;
+  return `<div class="adm"><aside>${logo()}<nav aria-label="Dashboard">${[['overview','Overview'],['cars','Cars'],['enquiries','Enquiries'],['settings','Settings']].map(([k,n])=>`<a href="#/admin/${k}" ${at===k?'aria-current="page"':''}>${n}${k==='enquiries'&&fresh?`<b>${fresh}</b>`:''}</a>`).join('')}</nav><a class="view" href="#/">View website</a></aside><main>${h}</main></div>`;
 }
 
 /* ---------- behaviour ---------- */
@@ -281,7 +291,6 @@ document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList?.contain
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.slide!==undefined)go(+d.slide);
-  if(d.spot!==undefined){spot=+d.spot;const t=document.createElement('template');t.innerHTML=spotlight();$('.spot').replaceWith(t.content);$(`[data-spot="${spot}"]`).focus({preventScroll:true})}
   if(d.make){F={q:'',make:d.make,type:'',sort:'new'};location.hash='#/cars'}
   if(d.zoom!==undefined)viewer(+d.zoom);
   if(d.share)share(car(d.share));
@@ -297,7 +306,7 @@ document.addEventListener('click',e=>{
   if(d.delLead!==undefined&&confirm('Delete this enquiry?')){leads.splice(+d.delLead,1);store.set('leads',leads);render(true)}
   if(d.done!==undefined){leads[+d.done].done=!leads[+d.done].done;store.set('leads',leads);render(true)}
 });
-document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f){F[f]=e.target.value;results()}});
+document.addEventListener('input',e=>{if('aq' in e.target.dataset){const q=e.target.value.trim().toLowerCase();$$('.stock').forEach(x=>x.hidden=!x.dataset.name.includes(q));return}const f=e.target.dataset.f;if(f){F[f]=e.target.value;results()}});
 document.addEventListener('change',async e=>{if(e.target.id==='ceoUp'&&e.target.files[0]){try{cfg={...cfg,ceoPhoto:await shrink(e.target.files[0])};toast(store.set('cfg',cfg)?'CEO photo saved':'Storage is full')}catch{toast('That file is not a photo we can read')}return}
   if(e.target.id!=='up')return;for(const f of e.target.files){if(photos.length>=5){toast('Five photos is the limit');break}try{photos.push(await shrink(f))}catch{toast('That file is not a photo we can read')}}e.target.value='';thumbs()});
 document.addEventListener('submit',e=>{
