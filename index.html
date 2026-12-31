@@ -55,9 +55,26 @@ header nav a:hover,header nav a[aria-current]{opacity:1;border-color:var(--glow)
 .sheet nav a[aria-current]:not(.btn){color:var(--glow)}
 .sheet nav .btn{margin-top:28px}
 
+.hero{padding:0;background:var(--ink)}
+.frame{position:relative;margin:8px 8px 0;border-radius:28px;overflow:hidden;min-height:min(86svh,780px);display:flex;align-items:flex-end;color:#fff;background:#1a1414}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.4s,transform 7s ease-out}
+.slide.on{opacity:1;transform:none}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,10,10,.65),rgba(13,10,10,0) 24%,rgba(13,10,10,.12) 45%,rgba(13,10,10,.94))}
+.words{position:relative;z-index:1;padding-bottom:36px}
+.hero h1{font-size:clamp(2.8rem,8.5vw,6.2rem);max-width:12ch;line-height:1;margin-bottom:14px}
+.words>p{color:#e4dcda;max-width:40ch;margin-bottom:22px}
 .btn.glass{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);color:#fff;backdrop-filter:blur(8px)}
-.floor{background:var(--stone)}
-.head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}.head h2,.head h1{margin:0}
+.picks{display:flex;gap:8px;margin-top:22px}
+.picks button{flex:1;max-width:64px;height:28px;padding:12px 0}
+.picks i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.picks i::after{content:"";display:block;height:100%;width:0;background:#fff}
+.picks [aria-pressed=true] i::after{width:100%;animation:fill 6s linear}
+@keyframes fill{from{width:0}}
+.finder{display:grid;gap:12px;grid-template-columns:1fr 1fr;background:#191313;color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:18px;margin-block:12px 0}
+.hero>.wrap{padding-inline:8px;padding-bottom:24px}
+.finder select{background:#261e1e;border-color:#3b2f2f;color:#fff}
+.finder .btn{grid-column:1/-1}
+
 label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:700}
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #d6d1cb;border-radius:12px;background:#fff;font-size:16px;font-weight:500}
 textarea{resize:vertical}
@@ -162,6 +179,9 @@ td img{width:100%;max-width:220px;aspect-ratio:3/2;object-fit:cover;border-radiu
 .reveal.in{opacity:1;transform:none}
 
 @media(min-width:760px){
+  .frame{margin:12px 12px 0}
+  .words{padding-bottom:56px}
+  .hero>.wrap{padding-inline:20px}.finder{grid-template-columns:1fr 1fr auto;align-items:end}.finder .btn{grid-column:auto}
   .kinds{grid-template-columns:repeat(4,1fr)}
   .two{grid-template-columns:1fr 1fr;gap:64px}
   .facts{grid-template-columns:repeat(3,1fr);gap:32px}
@@ -173,10 +193,16 @@ td img{width:100%;max-width:220px;aspect-ratio:3/2;object-fit:cover;border-radiu
 @media(min-width:1000px){header nav{display:flex}.top-call{display:inline-flex}header .burger{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.slide{transform:none}}
 .pagehead+section{padding-top:40px}
+.hero{padding-top:8px}.frame{margin-top:0}
 .fab{transition:opacity .25s,visibility .25s}
 header:not(.solid)~.fab{opacity:0;visibility:hidden}
 @media(min-width:760px){.hero{padding-top:12px}.frame{margin-top:0}}
 @media(max-width:759px){
+  .frame{min-height:0;background:var(--ink)}
+  .frame::after{display:none}
+  .slide{top:66px;bottom:auto;height:76vw;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 68%,transparent)}
+  .words{padding-top:calc(66px + 66vw)}
+  .hero h1{font-size:2.7rem}
 }
 
 .brands{padding-top:0}
@@ -343,31 +369,6 @@ legend{float:left;width:100%}legend+*{clear:both}
 .state.sold{background:var(--red)}
 .media:has(.state.sold) img{filter:grayscale(.7)}
 .viewer .title .state{position:static;display:inline-block;margin-bottom:12px}
-
-body:has(.top) header{background:#fff;color:var(--ink)}
-body:has(.top) header.solid{border-bottom:1px solid var(--line)}
-body:has(.top) header .logo b{color:var(--red)}
-body:has(.top) header .burger{background:#fff;border-color:var(--line)}
-body:has(.top) header .top-call{background:var(--ink);color:#fff}
-.top{padding:100px 0 40px}
-.top .wrap{display:grid;gap:26px;grid-template-areas:"say" "pic" "seek";grid-template-columns:minmax(0,1fr)}
-.top .say{grid-area:say}
-.top h1{font-size:clamp(2.6rem,11vw,4.6rem);line-height:1.02;margin-bottom:16px}
-.top p{color:var(--mute);max-width:38ch;margin-bottom:22px}
-.top .btn{border-radius:12px}
-.top .pic{grid-area:pic;position:relative;margin:0 14px 14px 0}
-.top .pic::before{content:"";position:absolute;inset:36% -14px -14px 24%;background:var(--red);border-radius:12px}
-.top .pic img{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
-.seek{grid-area:seek;display:grid;gap:12px;grid-template-columns:1fr 1fr;background:var(--stone);border-radius:16px;padding:16px}
-.seek .btn{grid-column:1/-1}
-@media(min-width:900px){
-  .top{padding:128px 0 72px}
-  .top .wrap{grid-template-areas:"say pic" "seek pic";grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto;column-gap:56px}
-  .top .say{align-self:center}
-  .top h1{font-size:clamp(3rem,5vw,4.6rem)}
-  .top .pic{align-self:stretch}.top .pic img{height:100%;min-height:440px}
-}
-@media(max-width:480px){.top .row{display:grid;grid-template-columns:1fr}.top .row .btn{justify-content:center}}
 </style></head><body><div id="app"></div><script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -463,16 +464,25 @@ function shell(html,on){
 }
 const tray=()=>{const t=$('.tray');if(t)t.innerHTML=cmp.length?`<a class="btn red" href="#/compare">Compare ${cmp.length} cars</a>`:''};
 
-/* home top: words and search beside one still car */
+/* home hero */
+const SLIDES=[['ls','Lexus LS 500h'],['gle','Mercedes-AMG GLE 53'],['rav4','Toyota RAV4 Hybrid'],['dmax','Isuzu D-Max']];
+let slide=0, timer;
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hero=()=>`<section class="top"><div class="wrap">
-  <div class="say"><h1>Your next car is waiting in Fagge.</h1>
+function go(n){
+  const all=$$('.slide');if(!all.length)return;slide=(n+all.length)%all.length;
+  all.forEach((x,i)=>x.classList.toggle('on',i===slide));
+  $$('[data-slide]').forEach((x,i)=>x.setAttribute('aria-pressed',i===slide));
+  clearTimeout(timer);if(!still())timer=setTimeout(()=>go(slide+1),6000);
+}
+const hero=()=>`<section class="hero"><div class="frame">
+  ${SLIDES.map(([k,l],i)=>`<img class="slide ${i?'':'on'}" src="${PHOTOS[k][0][0]}" alt="${l}" ${i?'':'fetchpriority="high"'}>`).join('')}
+  <div class="wrap words"><h1>Your next car is waiting in Fagge.</h1>
     <p>Cars for sale at S Fagge Motors, Abdullahi Bayero Road, Kano.</p>
-    <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn line" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">${WA}Chat on WhatsApp</a></div></div>
-  <div class="pic"><img src="${PHOTOS.ls[0][0]}" alt="Lexus LS 500h" fetchpriority="high"></div>
-  <form class="seek" data-form="find"><label>Brand<select name="make">${opts(makes(),'','Any brand')}</select></label>
+    <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn glass" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">${WA}Chat on WhatsApp</a></div>
+    <div class="picks">${SLIDES.map(([k,l],i)=>`<button data-slide="${i}" aria-pressed="${!i}" aria-label="Show ${l}"><i></i></button>`).join('')}</div></div></div>
+  <div class="wrap"><form class="finder" data-form="find"><label>Brand<select name="make">${opts(makes(),'','Any brand')}</select></label>
     <label>Type of car<select name="type"><option value="">Any type</option>${TYPES.map(t=>`<option value="${t}">${t==='Minivan'?'Family van':t}</option>`).join('')}</select></label>
-    <button class="btn dark">Show cars</button></form></div></section>`;
+    <button class="btn red">Show cars</button></form></div></section>`;
 
 const request=()=>`<form class="box" data-form="enquiry"><h3>Tell us the car you want</h3>
   <label>Your name<input name="name" required autocomplete="name"></label>
@@ -629,7 +639,7 @@ function render(keep){
   }
   if(keep!==true)scrollTo(0,0);
   if(r==='cars')results();
-  thumbs();tray();reveal();onScroll();
+  thumbs();tray();reveal();clearTimeout(timer);if($('.hero'))go(0);onScroll();
 }
 function viewer(n){
   const c=car(location.hash.split('/')[2]);if(!c)return;
@@ -652,6 +662,7 @@ addEventListener('hashchange',e=>{const old=new URL(e.oldURL).hash;if(!old.start
 document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList?.contains('track'))return;const i=Math.round(t.scrollLeft/t.clientWidth);$$('.viewer .thumbs button').forEach((x,n)=>x.setAttribute('aria-pressed',n===i))},true);
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.slide!==undefined)go(+d.slide);
   if(d.make){F={q:'',make:d.make,type:'',sort:'new'};location.hash='#/cars'}
   if(d.zoom!==undefined)viewer(+d.zoom);
   if(d.share)share(car(d.share));
@@ -694,7 +705,7 @@ function reveal(){
   e.forEach(x=>io.observe(x));
 }
 const onScroll=()=>{
-  $('header')?.classList.toggle('solid',scrollY>30||!$('.top,.pagehead,.viewer'));
+  $('header')?.classList.toggle('solid',scrollY>30||!$('.hero,.pagehead,.viewer'));
   const rt=$('.route');if(rt){const r=rt.getBoundingClientRect();rt.style.setProperty('--f',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)).toFixed(3))}
 };
 addEventListener('scroll',onScroll,{passive:true});
