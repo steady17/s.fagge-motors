@@ -198,3 +198,10 @@ td img{width:100%;max-width:220px;aspect-ratio:3/2;object-fit:cover;border-radiu
 .fab{transition:opacity .25s,visibility .25s}
 header:not(.solid)~.fab{opacity:0;visibility:hidden}
 @media(min-width:760px){.hero{padding-top:12px}.frame{margin-top:0}}
+@media(max-width:759px){
+  .frame{min-height:0;background:var(--ink)}
+  .frame::after{display:none}
+  .slide{top:66px;bottom:auto;height:76vw;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 68%,transparent)}
+  .words{padding-top:calc(66px + 66vw)}
+  .hero h1{font-size:2.7rem}
+}
