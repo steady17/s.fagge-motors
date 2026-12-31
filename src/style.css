@@ -36,8 +36,8 @@ header nav a{padding-block:10px;border-bottom:3px solid transparent}header nav a
 .tag{font-size:1.1rem;margin-top:20px;max-width:30ch}
 .forecourt{padding:0;margin-top:-92px}
 #stage{position:relative}
-.stage-shot{display:block;aspect-ratio:4/3;background:var(--line);border:6px solid var(--white);border-radius:12px;overflow:hidden}
-.stage-shot img{width:100%;height:100%;object-fit:cover;animation:roll .45s ease-out}
+.stage-shot{display:block;aspect-ratio:16/10;background:var(--night);border:6px solid var(--white);border-radius:12px;overflow:hidden}
+.stage-shot img{width:100%;height:100%;object-fit:contain;animation:roll .45s ease-out}
 @keyframes roll{from{opacity:0;transform:translateX(28px)}}
 .sticker{position:relative;margin:-34px 14px 0;background:var(--sun);color:var(--night);padding:16px 18px;border-radius:8px;transform:rotate(-1.5deg);box-shadow:0 10px 24px rgba(20,16,74,.25);display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 14px}
 .sticker .yr{grid-column:1/-1;font:800 1.2rem var(--display)}
@@ -57,7 +57,7 @@ header nav a{padding-block:10px;border-bottom:3px solid transparent}header nav a
 /* window sticker cards */
 .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .card{position:relative;display:flex;flex-direction:column}
-.shot{display:block;position:relative;aspect-ratio:4/3;background:var(--line);border-radius:12px 12px 0 0;overflow:hidden}
+.shot{display:block;position:relative;aspect-ratio:3/2;background:var(--line);border-radius:12px 12px 0 0;overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover}
 .soldtag{position:absolute;left:12px;top:12px;background:var(--danger);color:var(--white);font-weight:700;padding:4px 12px;border-radius:4px}
 .heart{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--white);color:var(--indigo);display:grid;place-items:center;cursor:pointer}
@@ -142,7 +142,7 @@ th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);vertical-
   .hero{padding-bottom:150px}
   .signboard span,.signboard span+span{display:inline;font-size:13.4cqw}.signboard span+span{margin-left:.22em}
   .forecourt{margin-top:-112px}
-  .stage-shot{aspect-ratio:21/10}
+  .stage-shot{aspect-ratio:21/10}.stage-shot img{object-fit:cover}
   .sticker{position:absolute;right:28px;bottom:-18px;margin:0;width:340px}
   .row-cars{padding-top:36px}.row-cars button{flex:1 1 0}
   .login{margin-bottom:0}.stats{grid-template-columns:repeat(4,1fr)}
