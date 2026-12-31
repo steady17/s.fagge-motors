@@ -13,7 +13,7 @@ fonts = (face('Manrope', 'manrope.woff2', '200 800', LATIN) + face('Manrope', 'm
 html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>S Fagge Motors | Cars for sale in Fagge, Kano</title>
-<meta name="description" content="Cars for sale at S Fagge Motors, Abdullahi Bayero Road, Fagge, Kano.">
+<meta name="description" content="Brand new, foreign used and fairly used cars at S Fagge Motors, Abdullahi Bayero Road, Fagge, Kano.">
 <meta name="theme-color" content="#0d0a0a">
 <style>
 {fonts}{(s / 'style.css').read_text()}</style></head><body><div id="app"></div><script>
