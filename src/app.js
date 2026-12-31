@@ -92,25 +92,16 @@ function shell(html,on){
 }
 const tray=()=>{const t=$('.tray');if(t)t.innerHTML=cmp.length?`<a class="btn red" href="#/compare">Compare ${cmp.length} cars</a>`:''};
 
-/* home hero */
-const SLIDES=[['ls','Lexus LS 500h'],['gle','Mercedes-AMG GLE 53'],['rav4','Toyota RAV4 Hybrid'],['dmax','Isuzu D-Max']];
-let slide=0, timer;
+/* home top: words and search beside one still car */
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function go(n){
-  const all=$$('.slide');if(!all.length)return;slide=(n+all.length)%all.length;
-  all.forEach((x,i)=>x.classList.toggle('on',i===slide));
-  $$('[data-slide]').forEach((x,i)=>x.setAttribute('aria-pressed',i===slide));
-  clearTimeout(timer);if(!still())timer=setTimeout(()=>go(slide+1),6000);
-}
-const hero=()=>`<section class="hero"><div class="frame">
-  ${SLIDES.map(([k,l],i)=>`<img class="slide ${i?'':'on'}" src="${PHOTOS[k][0][0]}" alt="${l}" ${i?'':'fetchpriority="high"'}>`).join('')}
-  <div class="wrap words"><h1>Your next car is waiting in Fagge.</h1>
+const hero=()=>`<section class="top"><div class="wrap">
+  <div class="say"><h1>Your next car is waiting in Fagge.</h1>
     <p>Cars for sale at S Fagge Motors, Abdullahi Bayero Road, Kano.</p>
-    <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn glass" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">${WA}Chat on WhatsApp</a></div>
-    <div class="picks">${SLIDES.map(([k,l],i)=>`<button data-slide="${i}" aria-pressed="${!i}" aria-label="Show ${l}"><i></i></button>`).join('')}</div></div></div>
-  <div class="wrap"><form class="finder" data-form="find"><label>Brand<select name="make">${opts(makes(),'','Any brand')}</select></label>
+    <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn line" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">${WA}Chat on WhatsApp</a></div></div>
+  <div class="pic"><img src="${PHOTOS.ls[0][0]}" alt="Lexus LS 500h" fetchpriority="high"></div>
+  <form class="seek" data-form="find"><label>Brand<select name="make">${opts(makes(),'','Any brand')}</select></label>
     <label>Type of car<select name="type"><option value="">Any type</option>${TYPES.map(t=>`<option value="${t}">${t==='Minivan'?'Family van':t}</option>`).join('')}</select></label>
-    <button class="btn red">Show cars</button></form></div></section>`;
+    <button class="btn dark">Show cars</button></form></div></section>`;
 
 const request=()=>`<form class="box" data-form="enquiry"><h3>Tell us the car you want</h3>
   <label>Your name<input name="name" required autocomplete="name"></label>
@@ -267,7 +258,7 @@ function render(keep){
   }
   if(keep!==true)scrollTo(0,0);
   if(r==='cars')results();
-  thumbs();tray();reveal();clearTimeout(timer);if($('.hero'))go(0);onScroll();
+  thumbs();tray();reveal();onScroll();
 }
 function viewer(n){
   const c=car(location.hash.split('/')[2]);if(!c)return;
@@ -290,7 +281,6 @@ addEventListener('hashchange',e=>{const old=new URL(e.oldURL).hash;if(!old.start
 document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList?.contains('track'))return;const i=Math.round(t.scrollLeft/t.clientWidth);$$('.viewer .thumbs button').forEach((x,n)=>x.setAttribute('aria-pressed',n===i))},true);
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.slide!==undefined)go(+d.slide);
   if(d.make){F={q:'',make:d.make,type:'',sort:'new'};location.hash='#/cars'}
   if(d.zoom!==undefined)viewer(+d.zoom);
   if(d.share)share(car(d.share));
@@ -333,7 +323,7 @@ function reveal(){
   e.forEach(x=>io.observe(x));
 }
 const onScroll=()=>{
-  $('header')?.classList.toggle('solid',scrollY>30||!$('.hero,.pagehead,.viewer'));
+  $('header')?.classList.toggle('solid',scrollY>30||!$('.top,.pagehead,.viewer'));
   const rt=$('.route');if(rt){const r=rt.getBoundingClientRect();rt.style.setProperty('--f',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)).toFixed(3))}
 };
 addEventListener('scroll',onScroll,{passive:true});
