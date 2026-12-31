@@ -1,27 +1,28 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PHOTOS={"corolla": [["https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/2015_Toyota_Corolla_(ZRE172R)_Ascent_sedan_(2015-11-11)_01.jpg/1280px-2015_Toyota_Corolla_(ZRE172R)_Ascent_sedan_(2015-11-11)_01.jpg", "https://commons.wikimedia.org/wiki/File:2015_Toyota_Corolla_%28ZRE172R%29_Ascent_sedan_%282015-11-11%29_01.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/2015_Toyota_Corolla_(ZRE172R)_Ascent_sedan_(2015-11-11)_02.jpg/1280px-2015_Toyota_Corolla_(ZRE172R)_Ascent_sedan_(2015-11-11)_02.jpg", "https://commons.wikimedia.org/wiki/File:2015_Toyota_Corolla_%28ZRE172R%29_Ascent_sedan_%282015-11-11%29_02.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/2015_Toyota_Corolla_S_interior.jpg/1280px-2015_Toyota_Corolla_S_interior.jpg", "https://commons.wikimedia.org/wiki/File:2015_Toyota_Corolla_S_interior.jpg"]], "highlander": [["https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/2016_Toyota_Highlander_XLE_AWD_in_Ooh_La_La_Rouge_Mica,_Front_Left,_06-29-2023.jpg/1280px-2016_Toyota_Highlander_XLE_AWD_in_Ooh_La_La_Rouge_Mica,_Front_Left,_06-29-2023.jpg", "https://commons.wikimedia.org/wiki/File:2016_Toyota_Highlander_XLE_AWD_in_Ooh_La_La_Rouge_Mica%2C_Front_Left%2C_06-29-2023.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/2016_Toyota_Highlander_XLE_AWD_in_Ooh_La_La_Rouge_Mica,_Rear_Right,_06-29-2023.jpg/1280px-2016_Toyota_Highlander_XLE_AWD_in_Ooh_La_La_Rouge_Mica,_Rear_Right,_06-29-2023.jpg", "https://commons.wikimedia.org/wiki/File:2016_Toyota_Highlander_XLE_AWD_in_Ooh_La_La_Rouge_Mica%2C_Rear_Right%2C_06-29-2023.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Interior_-_2014_Toyota_Highlander_Limited_Platinum_(15295281163).jpg/1280px-Interior_-_2014_Toyota_Highlander_Limited_Platinum_(15295281163).jpg", "https://commons.wikimedia.org/wiki/File:Interior_-_2014_Toyota_Highlander_Limited_Platinum_%2815295281163%29.jpg"]], "accord": [["https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/2016_Honda_Accord_EX-L,_front_right.jpg/1280px-2016_Honda_Accord_EX-L,_front_right.jpg", "https://commons.wikimedia.org/wiki/File:2016_Honda_Accord_EX-L%2C_front_right.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/2016_Honda_Accord_EX-L,_rear_right.jpg/1280px-2016_Honda_Accord_EX-L,_rear_right.jpg", "https://commons.wikimedia.org/wiki/File:2016_Honda_Accord_EX-L%2C_rear_right.jpg"]], "rav4": [["https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/2016_Toyota_RAV4_XLE_AWD,_front_left.jpg/1280px-2016_Toyota_RAV4_XLE_AWD,_front_left.jpg", "https://commons.wikimedia.org/wiki/File:2016_Toyota_RAV4_XLE_AWD%2C_front_left.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/2016_Toyota_RAV4_XLE,_rear_left.jpg/1280px-2016_Toyota_RAV4_XLE,_rear_left.jpg", "https://commons.wikimedia.org/wiki/File:2016_Toyota_RAV4_XLE%2C_rear_left.jpg"]], "es": [["https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/2016_Lexus_ES_350_in_Satin_Cashmere_Metallic,_front_right,_2025-10-17.jpg/1280px-2016_Lexus_ES_350_in_Satin_Cashmere_Metallic,_front_right,_2025-10-17.jpg", "https://commons.wikimedia.org/wiki/File:2016_Lexus_ES_350_in_Satin_Cashmere_Metallic%2C_front_right%2C_2025-10-17.jpg"]], "sienna": [["https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/2015_Toyota_Sienna_XLE,_front_8.11.19.jpg/1280px-2015_Toyota_Sienna_XLE,_front_8.11.19.jpg", "https://commons.wikimedia.org/wiki/File:2015_Toyota_Sienna_XLE%2C_front_8.11.19.jpg"]]};
+const PHOTOS={"gle": [["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mercedes-AMG_GLE_53,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0599).jpg/1280px-Mercedes-AMG_GLE_53,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0599).jpg", "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GLE_53%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0599%29.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Mercedes-AMG_GLE_53,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1270).jpg/1280px-Mercedes-AMG_GLE_53,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1270).jpg", "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GLE_53%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1270%29.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Mercedes-AMG_GLE_53_4Matic_Genf_2019_1Y7A5712.jpg/1280px-Mercedes-AMG_GLE_53_4Matic_Genf_2019_1Y7A5712.jpg", "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GLE_53_4Matic_Genf_2019_1Y7A5712.jpg"]], "rrs": [["https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Startech,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0666).jpg/1280px-Startech,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0666).jpg", "https://commons.wikimedia.org/wiki/File:Startech%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0666%29.jpg"]], "ls": [["https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/GIMS_2019,_Le_Grand-Saconnex_(GIMS1334).jpg/1280px-GIMS_2019,_Le_Grand-Saconnex_(GIMS1334).jpg", "https://commons.wikimedia.org/wiki/File:GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1334%29.jpg"]], "rx": [["https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Lexus_RX_450h_L,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0527).jpg/1280px-Lexus_RX_450h_L,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0527).jpg", "https://commons.wikimedia.org/wiki/File:Lexus_RX_450h_L%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0527%29.jpg"]], "rav4": [["https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Toyota_RAV4_Hybrid,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0518).jpg/1280px-Toyota_RAV4_Hybrid,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0518).jpg", "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_Hybrid%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0518%29.jpg"]], "corolla": [["https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Toyota_Corolla_Hybrid_Sedan,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1338).jpg/1280px-Toyota_Corolla_Hybrid_Sedan,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1338).jpg", "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Hybrid_Sedan%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1338%29.jpg"]]};
 const mem={};
 const store={
-  get(k,d){try{const v=localStorage.getItem('sfm1_'+k);return v?JSON.parse(v):(mem[k]??d)}catch{return mem[k]??d}},
-  set(k,v){mem[k]=v;try{localStorage.setItem('sfm1_'+k,JSON.stringify(v));return true}catch{return false}}
+  get(k,d){try{const v=localStorage.getItem('sfm2_'+k);return v?JSON.parse(v):(mem[k]??d)}catch{return mem[k]??d}},
+  set(k,v){mem[k]=v;try{localStorage.setItem('sfm2_'+k,JSON.stringify(v));return true}catch{return false}}
 };
 const car0=(id,make,model,year,type,engine,note)=>({id,make,model,year,type,engine,note,price:0,cond:'',km:0,gear:'Automatic',fuel:'Petrol',color:'',sold:false,photos:PHOTOS[id].map(p=>p[0]),credits:PHOTOS[id].map(p=>p[1])});
 const SEED=[
-  car0('highlander','Toyota','Highlander',2016,'SUV','3.5L V6','Three rows of seats and plenty of ground clearance.'),
-  car0('corolla','Toyota','Corolla',2015,'Sedan','1.8L','A simple, economical sedan for everyday driving.'),
-  car0('accord','Honda','Accord',2016,'Sedan','2.4L','A roomy sedan with a comfortable ride.'),
-  car0('rav4','Toyota','RAV4',2016,'SUV','2.5L','A compact SUV that is easy to park in town.'),
-  car0('es','Lexus','ES 350',2016,'Sedan','3.5L V6','A quiet, comfortable executive sedan.'),
-  car0('sienna','Toyota','Sienna',2015,'Minivan','3.5L V6','A family van with sliding doors and space for luggage.')
+  car0('gle','Mercedes-Benz','AMG GLE 53',2019,'SUV','3.0L','A sporty luxury SUV with a commanding view of the road.'),
+  car0('ls','Lexus','LS 500h',2019,'Sedan','3.5L hybrid','A flagship sedan built for quiet, comfortable journeys.'),
+  car0('rrs','Land Rover','Range Rover Sport',2019,'SUV','3.0L','A big presence on the road with a refined cabin.'),
+  car0('rx','Lexus','RX 450h L',2019,'SUV','3.5L hybrid','A three-row premium SUV for the whole family.'),
+  car0('rav4','Toyota','RAV4 Hybrid',2019,'SUV','2.5L hybrid','A practical SUV that is easy on fuel.'),
+  car0('corolla','Toyota','Corolla',2019,'Sedan','1.8L hybrid','An economical sedan for everyday driving.')
 ];
+SEED.forEach(c=>{if(/hybrid/.test(c.engine)){c.fuel='Hybrid';c.engine=c.engine.replace(' hybrid','')}});
 const SET={phone:'0806 366 0552',wa:'2348063660552',address:'Abdullahi Bayero Road, Fagge, Kano, Nigeria'};
 const TYPES=['Sedan','SUV','Minivan','Pickup','Coupe'];
 const PLURAL={Sedan:'Sedans',SUV:'SUVs',Minivan:'Family vans',Pickup:'Pickups',Coupe:'Coupes'};
 const CONDS=['Brand new','Foreign used','Fairly used'];
 
 let cars=store.get('cars',SEED), cfg=store.get('cfg',SET), leads=store.get('leads',[]), saved=store.get('saved',[]), cmp=[];
-let F={q:'',make:'',type:'',sort:'new'}, pick=0, inside=false, photos=[], tab0='#/cars';
+let F={q:'',make:'',type:'',sort:'new'}, inside=false, photos=[], tab0='#/cars';
 
 const car=id=>cars.find(c=>c.id===id);
 const title=c=>`${c.year} ${c.make} ${c.model}`;
@@ -43,15 +44,13 @@ const ICON={
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 const logo=()=>'<span class="logo"><b>S</b><span>Fagge Motors</span></span>';
 
-const card=c=>`<article class="card">
+const card=(c,i=0)=>`<article class="card reveal" style="--d:${(i%3)*110}ms">
   <a href="#/car/${c.id}" class="shot" tabindex="-1" aria-hidden="true">${pic(c)}${c.sold?'<span class="soldtag">Sold</span>':''}</a>
   <button class="heart" data-save="${c.id}" aria-pressed="${saved.includes(c.id)}" aria-label="Save ${esc(title(c))}">${icon('heart')}</button>
-  <div class="label">
-    <p class="yr">${c.year}</p><h3><a href="#/car/${c.id}">${esc(c.make)} ${esc(c.model)}</a></h3>
+  <div class="label"><p class="yr">${c.year} ${esc(c.make)}</p><h3><a href="#/car/${c.id}">${esc(c.model)}</a></h3>
     <ul class="meta">${specs(c)}</ul>
     <div class="tear"><strong class="price">${naira(c.price)}</strong><button class="text" data-cmp="${c.id}">${cmp.includes(c.id)?'Added':'Compare'}</button></div>
-    <div class="acts"><a class="btn indigo" href="#/car/${c.id}">See the car</a><a class="btn wa" href="${ask(c)}" target="_blank" rel="noopener">WhatsApp</a></div>
-  </div></article>`;
+    <div class="acts"><a class="btn sun" href="#/car/${c.id}">See the car</a><a class="btn wa" href="${ask(c)}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`;
 const grid=l=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="empty"><h3>No car matches</h3><p>Change the search, or tell us the car you want.</p><a class="btn indigo" href="#/contact">Request a car</a></div>`;
 
 function shell(html,on){
@@ -73,13 +72,34 @@ function shell(html,on){
 }
 const tray=()=>{const t=$('.tray');if(t)t.innerHTML=cmp.length?`<a class="btn sun" href="#/compare">Compare ${cmp.length} cars</a>`:''};
 
-/* the forecourt: one car up front, its window sticker, and the rest in a row */
-const lot=()=>{const l=cars.filter(c=>!c.sold);return l.length?l:cars};
-function stage(){
-  const c=lot()[pick]||lot()[0];
-  return `<a class="stage-shot" href="#/car/${c.id}">${pic(c,0,true)}</a>
-    <div class="sticker"><span class="yr">${c.year}</span><h2>${esc(c.make)} ${esc(c.model)}</h2><p>${naira(c.price)}</p><a class="btn indigo" href="#/car/${c.id}">See the car</a></div>`;
+const lot=()=>cars.filter(c=>!c.sold&&c.photos[0]).slice(0,6);
+/* home hero: the show floor */
+const SLIDES=[['ls','Luxury sedans','50%'],['gle','Powerful SUVs','55%'],['rav4','Family cars','50%'],['rrs','Road presence','50%']];
+let slide=0, timer, paused=false;
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n){
+  const all=$$('.slide');if(!all.length)return;const prev=slide;slide=(n+all.length)%all.length;
+  all.forEach((x,i)=>{x.classList.toggle('on',i===slide);x.classList.toggle('was',i===prev&&prev!==slide)});
+  $$('[data-slide]').forEach((x,i)=>{x.classList.remove('on');if(i===slide){void x.offsetWidth;x.classList.add('on')}});
+  clearTimeout(timer);if(!paused&&!still())timer=setTimeout(()=>go(slide+1),5200);
 }
+const letters=(t,base)=>[...t].map((l,i)=>l===' '?' ':`<i style="--d:${base+i*55}ms">${l}</i>`).join('');
+const hero=()=>`<section class="hero" aria-roledescription="carousel">
+  <div class="slides">${SLIDES.map(([k,l,x],i)=>`<div class="slide ${i?'':'on'}"><img src="${PHOTOS[k][0][0]}" alt="" style="object-position:${x} 60%" ${i?'':'fetchpriority="high"'}></div>`).join('')}</div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="wrap words"><h1 aria-label="S Fagge Motors"><span aria-hidden="true">${letters('S Fagge',150)}</span><span aria-hidden="true">${letters('Motors',550)}</span></h1></div>
+  <div class="wrap under"><p class="rise" style="--d:900ms">Cars for sale on Abdullahi Bayero Road, Fagge, Kano.</p>
+    <div class="row rise" style="--d:1050ms"><a class="btn sun" href="#/cars">See our cars</a><a class="btn glass" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+    <div class="dots rise" style="--d:1200ms">${SLIDES.map(([k,l],i)=>`<button data-slide="${i}" class="${i?'':'on'}" aria-label="Show photo: ${l}"><i></i><span>${l}</span></button>`).join('')}<button class="pause" data-pause aria-label="Pause slideshow">❚❚</button></div></div></section>`;
+
+/* scroll drives the cars across the floor */
+const drive=l=>`<section class="drive" style="--n:${l.length}"><div class="pin">
+  <div class="wrap drive-head"><h2>On the floor</h2><p><b id="at">1</b> of ${l.length}</p></div>
+  <div class="track2">${l.map(c=>`<article class="stop"><p class="giant" aria-hidden="true" style="--len:${Math.max(6,c.model.length)}">${esc(c.model)}</p>
+    <a href="#/car/${c.id}" class="stop-shot" aria-label="See the ${esc(title(c))}">${pic(c)}</a>
+    <div class="wrap stop-info"><div><p>${c.year} ${esc(c.make)}</p><h3>${esc(c.model)}</h3></div><a class="btn sun" href="#/car/${c.id}">See the car</a></div></article>`).join('')}</div>
+  <div class="wrap road" aria-hidden="true"><i></i><svg viewBox="0 0 64 28"><path d="M4 20v-6l8-2 9-8h18l12 9 9 2v5z"/><circle cx="17" cy="21" r="5"/><circle cx="49" cy="21" r="5"/></svg></div>
+</div></section>`;
 const request=()=>`<form class="box" data-form="enquiry"><h3>Tell us the car you want</h3>
   <label>Your name<input name="name" required autocomplete="name"></label>
   <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
@@ -92,28 +112,26 @@ const find=()=>`<section class="find"><div class="wrap two">
   <iframe title="Map of Abdullahi Bayero Road, Fagge, Kano" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(cfg.address)}&z=15&output=embed"></iframe></div></section>`;
 
 function home(){
-  const l=lot();pick=Math.min(pick,Math.max(0,l.length-1));
-  return `<section class="hero"><div class="wrap">
-      <h1 class="signboard"><span>S Fagge</span><span>Motors</span></h1>
-      <p class="tag">Cars for sale on Abdullahi Bayero Road, Fagge, Kano.</p>
-    </div></section>
-  ${l.length?`<section class="forecourt"><div class="wrap">
-    <div id="stage">${stage()}</div>
-    <div class="row-cars" role="group" aria-label="Choose a car to view">${l.map((c,i)=>`<button data-pick="${i}" aria-pressed="${i===pick}">${pic(c)}<span>${esc(c.model)}</span></button>`).join('')}</div></div></section>`:''}
-  <section><div class="wrap"><h2>What do you need?</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map(t=>`<button data-type="${t}"><strong>${PLURAL[t]}</strong><span>${cars.filter(c=>c.type===t&&!c.sold).length} in stock</span></button>`).join('')}</div></div></section>
-  <section class="floor"><div class="wrap"><div class="head"><h2>Cars in stock</h2><a class="btn line" href="#/cars">See all cars</a></div>${grid(l.slice(0,3))}</div></section>
-  <section class="how"><div class="wrap"><h2>How to buy</h2><ol>
-    <li><h3>Pick a car</h3><p>Look through the photos and details here.</p></li>
-    <li><h3>Message us</h3><p>Ask on WhatsApp if it is available and what it costs.</p></li>
-    <li><h3>Inspect it</h3><p>Come to Fagge. Check the car, drive it and check its papers.</p></li>
-    <li><h3>Pay and drive</h3><p>Pay only when you are satisfied.</p></li></ol></div></section>
+  const l=lot();
+  const bands=['Mercedes-Benz','Lexus','Land Rover','Toyota'];
+  const band=(cls)=>`<div class="band ${cls}" aria-hidden="true"><div>${[...bands,...bands,...bands,...bands].map(b=>`<span>${b}</span>`).join('')}</div></div>`;
+  return `${hero()}
+  <div class="bands">${band('a')}${band('b')}</div>
+  ${l.length?drive(l):''}
+  <section><div class="wrap"><h2 class="reveal">What do you want to drive?</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map((t,i)=>{const c=[...cars].reverse().find(x=>x.type===t&&x.photos[0]);return `<button class="kind reveal wipe" style="--d:${i*140}ms" data-type="${t}">${c?pic(c):''}<strong>${PLURAL[t]}</strong><span>${cars.filter(x=>x.type===t&&!x.sold).length} in stock</span></button>`}).join('')}</div></div></section>
+  <section class="how"><div class="wrap"><h2 class="reveal">The road to your next car</h2><ol class="route"><i aria-hidden="true"></i>
+    <li class="reveal"><h3>Pick a car</h3><p>Look through the photos and details here.</p></li>
+    <li class="reveal"><h3>Message us</h3><p>Ask on WhatsApp if it is available and what it costs.</p></li>
+    <li class="reveal"><h3>Inspect it</h3><p>Come to Fagge. Check the car, drive it and check its papers.</p></li>
+    <li class="reveal"><h3>Pay and drive</h3><p>Pay only when you are satisfied.</p></li></ol></div></section>
+  <section><div class="wrap two"><div class="reveal"><h2>Can't find it? Tell us.</h2><p class="lead">Send the car you have in mind and your budget.</p><a class="big" href="${tel(cfg.phone)}">${esc(cfg.phone)}</a></div><div class="reveal">${request()}</div></div></section>
   ${find()}`;
 }
-const contact=()=>`<section class="pagehead"><div class="wrap"><h1>Visit us</h1><p>Call, send a WhatsApp message or come to the lot.</p></div></section>
+const contact=()=>`<section class="pagehead"><img src="${PHOTOS.ls[0][0]}" alt=""><div class="wrap"><h1>Visit us</h1><p>Call, send a WhatsApp message or come to the lot.</p></div></section>
   <section><div class="wrap two"><div><a class="big" href="${tel(cfg.phone)}">${esc(cfg.phone)}</a><p class="addr">${esc(cfg.address)}</p><a class="btn wa" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>${request()}</div></section>${find()}`;
 
 const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
-const listing=()=>`<section class="pagehead"><div class="wrap"><h1>Our cars</h1><p id="count" aria-live="polite"></p></div></section>
+const listing=()=>`<section class="pagehead"><img src="${PHOTOS.ls[0][0]}" alt=""><div class="wrap"><h1>Our cars</h1><p id="count" aria-live="polite"></p></div></section>
   <section class="floor"><div class="wrap">
     <input class="search" data-f="q" type="search" value="${esc(F.q)}" placeholder="Search, for example Corolla" aria-label="Search cars">
     <div class="chips" role="group" aria-label="Type of car">${[['','All'],...TYPES.filter(t=>t===F.type||cars.some(c=>c.type===t)).map(t=>[t,PLURAL[t]])].map(([v,n])=>`<button data-chip="${v}" aria-pressed="${F.type===v}">${n}</button>`).join('')}</div>
@@ -124,7 +142,7 @@ function results(){
   const q=F.q.trim().toLowerCase();
   const l=cars.filter(c=>(!F.make||c.make===F.make)&&(!F.type||c.type===F.type)&&title(c).toLowerCase().includes(q))
     .sort((a,b)=>a.sold-b.sold||(F.sort==='low'?(+a.price||1e12)-(+b.price||1e12):F.sort==='high'?b.price-a.price:b.year-a.year));
-  $('#results').innerHTML=grid(l);$('#count').textContent=`${l.length} ${l.length===1?'car':'cars'} shown`;tray();
+  $('#results').innerHTML=grid(l);reveal();$('#count').textContent=`${l.length} ${l.length===1?'car':'cars'} shown`;tray();
 }
 function detail(id){
   const c=car(id);
@@ -149,7 +167,7 @@ function compare(){
   const row=(n,f)=>`<tr><th scope="row">${n}</th>${l.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`;
   return `<section><div class="wrap"><div class="head"><h2>Compare</h2><button class="btn line" data-clear>Clear</button></div><div class="scroll"><table>${row('Car',c=>`<a href="#/car/${c.id}">${pic(c)}<b>${esc(title(c))}</b></a>`)}${row('Price',c=>naira(c.price))}${row('Type',c=>esc(c.type))}${row('Engine',c=>esc(c.engine||'Ask us'))}${row('Gearbox',c=>esc(c.gear))}${row('Fuel',c=>esc(c.fuel))}</table></div></div></section>`;
 }
-const savedPage=()=>{const l=cars.filter(c=>saved.includes(c.id));return `<section class="pagehead"><div class="wrap"><h1>Saved cars</h1><p>Kept on this phone or computer.</p></div></section><section class="floor"><div class="wrap">${l.length?grid(l):'<div class="empty"><h3>Nothing saved yet</h3><p>Tap the heart on a car to keep it here.</p><a class="btn indigo" href="#/cars">See cars</a></div>'}</div></section>`};
+const savedPage=()=>{const l=cars.filter(c=>saved.includes(c.id));return `<section class="pagehead"><img src="${PHOTOS.ls[0][0]}" alt=""><div class="wrap"><h1>Saved cars</h1><p>Kept on this phone or computer.</p></div></section><section class="floor"><div class="wrap">${l.length?grid(l):'<div class="empty"><h3>Nothing saved yet</h3><p>Tap the heart on a car to keep it here.</p><a class="btn indigo" href="#/cars">See cars</a></div>'}</div></section>`};
 
 /* ---------- staff dashboard ---------- */
 const login=()=>`<div class="login"><form class="box" data-form="login">${logo()}<h1>Staff sign in</h1>
@@ -196,13 +214,14 @@ function render(keep){
   }
   if(keep!==true)scrollTo(0,0);
   if(r==='cars')results();
-  thumbs();tray();
+  thumbs();tray();reveal();clearTimeout(timer);if($('.hero'))go(0);onScroll();
 }
 addEventListener('hashchange',e=>{const old=new URL(e.oldURL).hash;if(!old.startsWith('#/car/'))tab0=old||'#/';render()});
 document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList?.contains('track'))return;const i=Math.round(t.scrollLeft/t.clientWidth);$$('.viewer .thumbs button').forEach((x,n)=>x.setAttribute('aria-pressed',n===i))},true);
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.pick!==undefined){pick=+d.pick;$('#stage').innerHTML=stage();$$('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  if(d.slide!==undefined)go(+d.slide);
+  if('pause' in d){paused=!paused;b.textContent=paused?'▶':'❚❚';b.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');$('.hero').classList.toggle('paused',paused);go(slide)}
   if(d.type){F={q:'',make:'',type:d.type,sort:'new'};location.hash='#/cars'}
   if(d.chip!==undefined){F.type=d.chip;$$('[data-chip]').forEach(x=>x.setAttribute('aria-pressed',x===b));results()}
   if(d.save){saved=saved.includes(d.save)?saved.filter(x=>x!==d.save):[...saved,d.save];store.set('saved',saved);if(location.hash==='#/saved')render(true);else $$(`[data-save="${d.save}"]`).forEach(x=>x.setAttribute('aria-pressed',saved.includes(d.save)))}
@@ -231,4 +250,37 @@ document.addEventListener('submit',e=>{
     cars=id?cars.map(c=>c.id===id?n:c):[n,...cars];persist();location.hash='#/admin/cars';return toast('Car saved')}
   if(k==='cfg'){v.wa=v.wa.replace(/\D/g,'');cfg=v;store.set('cfg',cfg);toast('Changes saved')}
 });
-render();
+let io;
+function reveal(){
+  const e=$$('.reveal:not(.in)');
+  if(!('IntersectionObserver' in window))return e.forEach(x=>x.classList.add('in'));
+  io??=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  e.forEach(x=>io.observe(x));
+}
+const clamp=v=>Math.max(0,Math.min(1,v));
+let ticking=false;
+function frame(){
+  ticking=false;
+  $('header')?.classList.toggle('solid',scrollY>30);
+  const h=$('.hero');if(h&&!still())h.style.setProperty('--p',clamp(scrollY/innerHeight).toFixed(3));
+  const d=$('.drive');
+  if(d&&!still()){
+    const n=+d.style.getPropertyValue('--n'), r=d.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-innerHeight)), t=p*(n-1), k=Math.floor(t), f=clamp((t-k-.2)/.6), x=k+f*f*(3-2*f);
+    d.style.setProperty('--x',x.toFixed(4));d.style.setProperty('--p',p.toFixed(4));
+    $$('.stop').forEach((s,i)=>s.style.setProperty('--o',(i-x).toFixed(3)));
+    $('#at').textContent=Math.round(x)+1;
+  }
+  const rt=$('.route');if(rt){const r=rt.getBoundingClientRect();rt.style.setProperty('--f',clamp((innerHeight*.7-r.top)/r.height).toFixed(3))}
+}
+const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+/* keyboard users: bring a focused car into view inside the drive-through */
+document.addEventListener('focusin',e=>{const s=e.target.closest?.('.stop'),d=$('.drive');if(!s||!d||still()||!e.target.matches(':focus-visible'))return;const i=$$('.stop').indexOf(s),n=$$('.stop').length;$('.track2').parentElement.scrollLeft=0;scrollTo(0,d.offsetTop+(d.offsetHeight-innerHeight)*i/Math.max(1,n-1))});
+function intro(){
+  if(still()||location.hash.startsWith('#/admin'))return;
+  try{if(sessionStorage.getItem('sfm_intro'))return;sessionStorage.setItem('sfm_intro','1')}catch{}
+  const e=document.createElement('button');e.type='button';e.className='intro';e.setAttribute('aria-label','Skip opening animation');
+  e.innerHTML='<span class="lamp l"></span><span class="lamp r"></span><b>S Fagge Motors</b><u></u>';
+  document.body.append(e);const off=()=>{e.classList.add('gone');setTimeout(()=>e.remove(),700)};e.onclick=off;setTimeout(off,1900);
+}
+render();intro();

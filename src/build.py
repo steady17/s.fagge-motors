@@ -14,7 +14,7 @@ html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>S Fagge Motors | Cars for sale in Fagge, Kano</title>
 <meta name="description" content="Cars for sale at S Fagge Motors, Abdullahi Bayero Road, Fagge, Kano.">
-<meta name="theme-color" content="#1F1A6E">
+<meta name="theme-color" content="#07061A">
 <style>
 {fonts}{(s / 'style.css').read_text()}</style></head><body><div id="app"></div><script>
 {(s / 'app.js').read_text()}</script></body></html>'''
