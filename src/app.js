@@ -44,9 +44,19 @@ const ICON={
   phone:'M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z',
   menu:'M4 8h16M4 16h16',
   close:'M6 6l12 12M18 6L6 18',
+  pin:'M12 21s-7-5.800-7-11.500a7 7 0 0 1 14 0C19 15.200 12 21 12 21ZM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z',
+  cal:'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4',
+  gear:'M7 5v14M12 5v14M17 5v7H7M7 4.500h.01M12 4.500h.01M17 4.500h.01',
+  fuel:'M5 21V4h9v17M4 21h11M5 10h9M14 8h3l2 2v7a1.500 1.500 0 0 1-3 0v-3h-2',
+  engine:'M4 10h3V7h7l3 3h3v8h-3l-2 2H9l-2-3H4zM2 11v5M9 4h5',
+  road:'M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v3',
+  car:'M5 17v2m14-2v2M3 17h18v-5l-3-6H6l-3 6zM3 12h18',
+  drop:'M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11Z',
+  check:'M5 13l4 4L19 7',
   chat:'M4 20l1.500-4A8.500 8.500 0 1 1 9 19zM9 9h6M9 13h4'
 };
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+const WA='<svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 const logo=()=>'<span class="logo">S Fagge <b>Motors</b></span>';
 
 const card=c=>`<article class="card reveal">
@@ -54,7 +64,7 @@ const card=c=>`<article class="card reveal">
   <div class="info"><h3><a href="#/car/${c.id}">${esc(c.make)} ${esc(c.model)}</a></h3>
   <p class="sub">${[c.gear,c.fuel==='Ask us'?'':c.fuel,c.engine==='Ask us'?'':c.engine].filter(Boolean).map(esc).join(', ')}</p>
   <div class="foot"><strong>${naira(c.price)}</strong><button class="link" data-cmp="${c.id}">${cmp.includes(c.id)?'Added':'Compare'}</button></div>
-  <div class="acts"><a class="btn dark" href="#/car/${c.id}">View details</a><a class="btn line" href="${ask(c)}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`;
+  <div class="acts"><a class="btn dark" href="#/car/${c.id}">View details</a><a class="btn green round" href="${ask(c)}" target="_blank" rel="noopener" aria-label="Ask about the ${esc(title(c))} on WhatsApp">${WA}</a></div></div></article>`;
 const grid=l=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="empty"><h3>No car matches</h3><p>Change the search, or tell us the car you want.</p><a class="btn dark" href="#/contact">Request a car</a></div>`;
 
 const LINKS=[['#/','Home'],['#/cars','Cars'],['#/about','About us'],['#/contact','Contact']];
@@ -72,7 +82,7 @@ function shell(html,on){
     <p><a href="${tel(cfg.phone)}">${esc(cfg.phone)}</a><a href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">WhatsApp</a></p></div>
     <p class="fine">© ${new Date().getFullYear()} S Fagge Motors</p></div></footer>
   <div class="tray" aria-live="polite"></div>
-  <a class="fab" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('chat')}</a>`;
+  <a class="fab" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA}</a>`;
 }
 const tray=()=>{const t=$('.tray');if(t)t.innerHTML=cmp.length?`<a class="btn red" href="#/compare">Compare ${cmp.length} cars</a>`:''};
 
@@ -90,7 +100,7 @@ const hero=()=>`<section class="hero"><div class="frame">
   ${SLIDES.map(([k,l],i)=>`<img class="slide ${i?'':'on'}" src="${PHOTOS[k][0][0]}" alt="${l}" ${i?'':'fetchpriority="high"'}>`).join('')}
   <div class="wrap words"><h1>Your next car is waiting in Fagge.</h1>
     <p>Cars for sale at S Fagge Motors, Abdullahi Bayero Road, Kano.</p>
-    <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn glass" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+    <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn glass" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">${WA}Chat on WhatsApp</a></div>
     <div class="picks">${SLIDES.map(([k,l],i)=>`<button data-slide="${i}" aria-pressed="${!i}" aria-label="Show ${l}"><i></i></button>`).join('')}</div></div></div>
   <div class="wrap"><form class="finder" data-form="find"><label>Brand<select name="make">${opts([...new Set(cars.map(c=>c.make))].sort(),'','Any brand')}</select></label>
     <label>Type of car<select name="type"><option value="">Any type</option>${TYPES.map(t=>`<option value="${t}">${t==='Minivan'?'Family van':t}</option>`).join('')}</select></label>
@@ -103,8 +113,8 @@ const request=()=>`<form class="box" data-form="enquiry"><h3>Tell us the car you
   <label>Budget or other details<textarea name="info" rows="3"></textarea></label>
   <button class="btn red">Send on WhatsApp</button></form>`;
 const find=()=>`<section class="find"><div class="wrap two">
-  <div class="reveal"><h2>Visit us in Fagge</h2><p class="lead">${esc(cfg.address)}</p>
-    <div class="row"><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('S Fagge Motors, '+cfg.address)}">Open in Google Maps</a><a class="btn line" href="${tel(cfg.phone)}">Call before you come</a></div></div>
+  <div class="reveal"><h2>Visit us in Fagge</h2><p class="lead place">${icon('pin')}<span>${esc(cfg.address)}</span></p>
+    <div class="row"><a class="btn dark" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('S Fagge Motors, '+cfg.address)}">${icon('pin')}Open in Google Maps</a><a class="btn line" href="${tel(cfg.phone)}">Call before you come</a></div></div>
   <iframe title="Map of Abdullahi Bayero Road, Fagge, Kano" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(cfg.address)}&z=15&output=embed"></iframe></div></section>`;
 
 const head=(h,p)=>`<section class="pagehead"><div class="wrap"><h1>${h}</h1>${p?`<p ${p[0]==='#'?'id="count" aria-live="polite"':''}>${p[0]==='#'?'':p}</p>`:''}</div></section>`;
@@ -117,7 +127,7 @@ function spotlight(){
     <a class="shot" href="#/car/${c.id}">${pic(c)}</a>
     <div class="say"><h3>${esc(c.make)} ${esc(c.model)}</h3><p>${esc(c.note)}</p>
       <dl>${[['Year',c.year],['Engine',c.engine||'Ask us'],['Fuel',c.fuel],['Price',naira(c.price)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      <div class="row"><a class="btn red" href="${ask(c)}" target="_blank" rel="noopener">Ask about this car</a><a class="btn glass" href="#/car/${c.id}">All photos</a></div></div></div>
+      <div class="row"><a class="btn red" href="${ask(c)}" target="_blank" rel="noopener">${WA}Ask about this car</a><a class="btn glass" href="#/car/${c.id}">All photos</a></div></div></div>
     <div class="choose" role="group" aria-label="Choose a car">${l.map((x,i)=>`<button data-spot="${i}" aria-pressed="${i===spot}">${pic(x)}<span>${esc(x.model)}</span></button>`).join('')}</div></div></section>`;
 }
 const brands=()=>`<section class="brands"><div class="wrap"><h2 class="reveal">Shop by brand</h2><div class="marks">${[...new Set(cars.filter(c=>!c.sold).map(c=>c.make))].sort().map(m=>`<button data-make="${esc(m)}"><strong>${esc(m)}</strong><span>${cars.filter(c=>c.make===m&&!c.sold).length} in stock</span></button>`).join('')}</div></div></section>`;
@@ -130,9 +140,11 @@ const aboutBlock=()=>`<section class="about"><div class="wrap reveal">
   <h2>About us</h2>
   <p class="big-text">S Fagge Motors is a car dealership on Abdullahi Bayero Road in Fagge, Kano. We want you to be sure before you pay, so come and see the car, drive it and check its papers.</p>
   <dl class="facts"><div><dt>What we do</dt><dd>We sell cars</dd></div><div><dt>Where we are</dt><dd>Abdullahi Bayero Road, Fagge</dd></div><div><dt>Phone and WhatsApp</dt><dd><a href="${tel(cfg.phone)}">${esc(cfg.phone)}</a></dd></div></dl></div></section>`;
-const ceo=()=>`<section class="ceo"><div class="wrap"><div class="ceocard reveal">
-  <div class="face">${cfg.ceoPhoto?`<img src="${esc(cfg.ceoPhoto)}" alt="${esc(cfg.ceo||'Chief Executive Officer')}">`:'<svg viewBox="0 0 24 24" role="img" aria-label="Photo coming soon"><circle cx="12" cy="8.500" r="4"/><path d="M4 21c1-5 4.500-7 8-7s7 2 8 7"/></svg>'}</div>
-  <div><h2>${esc(cfg.ceo||'Our CEO')}</h2><p class="role">${cfg.ceo?'Chief Executive Officer, S Fagge Motors':'Chief Executive Officer. Name and photo coming soon.'}</p>${cfg.ceoMsg?`<p>${esc(cfg.ceoMsg)}</p>`:''}</div></div></div></section>`;
+const ceo=()=>`<section class="ceo"><div class="wrap"><div class="boss reveal">
+  <div class="arch">${cfg.ceoPhoto?`<img src="${esc(cfg.ceoPhoto)}" alt="${esc(cfg.ceo||'Chief Executive Officer')}">`:'<span aria-hidden="true">SF</span><small>Photo coming soon</small>'}</div>
+  <div class="who"><h2>Meet our CEO</h2><p class="name">${esc(cfg.ceo||'Name coming soon')}</p><p class="role">Chief Executive Officer, S Fagge Motors</p>
+    ${cfg.ceoMsg?`<blockquote>${esc(cfg.ceoMsg)}</blockquote>`:''}
+    <div class="row"><a class="btn green" href="${wa('Hello S Fagge Motors, I would like to speak with the CEO')}" target="_blank" rel="noopener">${WA}Send a message</a><a class="btn glass" href="${tel(cfg.phone)}">${icon('phone')}Call the office</a></div></div></div></div></section>`;
 const steps=()=>`<section class="how"><div class="wrap"><h2 class="reveal">The road to your next car</h2><ol class="route"><i aria-hidden="true"></i>
   <li class="reveal"><h3>Pick a car</h3><p>Look through the photos and details here.</p></li>
   <li class="reveal"><h3>Message us</h3><p>Ask on WhatsApp if it is available and what it costs.</p></li>
@@ -148,7 +160,10 @@ function home(){
   <section><div class="wrap"><h2 class="reveal">Shop by type</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map(t=>{const c=[...cars].reverse().find(x=>x.type===t&&x.photos[0]);return `<button class="kind reveal" data-type="${t}">${c?pic(c):''}<strong>${PLURAL[t]}</strong><span>${stock.filter(x=>x.type===t).length} in stock</span></button>`}).join('')}</div></div></section>
   ${brands()}${aboutBlock()}${steps()}${faq()}${enquiry()}${find()}`;
 }
-const contact=()=>`${head('Contact us','Call, send a WhatsApp message or visit.')}${enquiry()}${find()}`;
+const way=(cls,ic,h,p,href,out)=>`<a class="way ${cls}" href="${href}" ${out?'target="_blank" rel="noopener"':''}><i>${ic}</i><h2>${h}</h2><p>${p}</p></a>`;
+const contact=()=>`${head('Talk to us','Choose the easiest way for you.')}
+  <section class="ways"><div class="wrap">${way('wa',WA,'WhatsApp','Ask about any car',wa('Hello S Fagge Motors'),1)}${way('',icon('phone'),'Call',esc(cfg.phone),tel(cfg.phone))}${way('',icon('pin'),'Visit',esc(cfg.address),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('S Fagge Motors, '+cfg.address),1)}</div></section>
+  ${enquiry()}${find()}`;
 
 const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
 const listing=()=>`${head('Our cars','#')}
@@ -167,18 +182,20 @@ function results(){
 function detail(id){
   const c=car(id);
   if(!c)return `<section><div class="wrap empty"><h3>This car is no longer listed</h3><a class="btn dark" href="#/cars">See other cars</a></div></section>`;
-  const rows=[['Year',c.year],['Condition',c.cond||'Ask us'],['Mileage',+c.km?Number(c.km).toLocaleString()+' km':'Ask us'],['Gearbox',c.gear],['Fuel',c.fuel],['Engine',c.engine||'Ask us'],['Type',c.type],['Colour',c.color||'Ask us']];
+  const specs=[['cal','Year',c.year],['gear','Gearbox',c.gear],['fuel','Fuel',c.fuel],['engine','Engine',c.engine],['car','Type',c.type==='Minivan'?'Family van':c.type],['check','Condition',c.cond],['road','Mileage',+c.km?Number(c.km).toLocaleString()+' km':''],['drop','Colour',c.color]];
   const more=cars.filter(x=>x.id!==id&&!x.sold).slice(0,3);
   return `<section class="viewer"><div class="wrap">
       <a class="back" href="${esc(tab0)}">← Back</a>
-      <div class="track" tabindex="0" aria-label="Photos, swipe to see more">${(c.photos.length?c.photos:['']).map((_,i)=>`<figure>${c.photos[i]?`<button class="zoom" data-zoom="${i}" aria-label="View photo ${i+1} full screen">${pic(c,i,!i)}</button>`:pic(c,i,!i)}</figure>`).join('')}</div>
-      ${c.photos.length>1?`<div class="thumbs">${c.photos.map((p,i)=>`<button data-thumb="${i}" aria-pressed="${!i}" aria-label="Photo ${i+1}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>`:''}</div></section>
-    <section><div class="wrap two detail"><div><h1>${esc(title(c))}</h1><p>${esc(c.note)}</p>
-      <dl>${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
-      <div><div class="box"><strong class="price">${c.sold?'Sold':naira(c.price)}</strong>
-        <a class="btn wa" href="${ask(c)}" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn line" href="${tel(cfg.phone)}">Call ${esc(cfg.phone)}</a><button class="link share" data-share="${c.id}">Share this car</button></div>
+      <div class="gallery"><div class="track" tabindex="0" aria-label="Photos, swipe to see more">${(c.photos.length?c.photos:['']).map((_,i)=>`<figure>${c.photos[i]?`<button class="zoom" data-zoom="${i}" aria-label="View photo ${i+1} full screen">${pic(c,i,!i)}</button>`:pic(c,i,!i)}</figure>`).join('')}</div>
+      ${c.photos.length>1?`<div class="thumbs">${c.photos.map((p,i)=>`<button data-thumb="${i}" aria-pressed="${!i}" aria-label="Photo ${i+1}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>`:''}</div>
+      <div class="title"><div><h1>${esc(c.make)} ${esc(c.model)}</h1><p>${esc(c.note)}</p></div><strong class="price">${c.sold?'Sold':naira(c.price)}</strong></div></div></section>
+    <section class="detail"><div class="wrap two"><div>
+      <h2>Car details</h2><ul class="specs">${specs.map(([i,k,v])=>`<li>${icon(i)}<span>${k}</span><b>${esc(v&&v!=='Ask us'?v:'Ask us')}</b></li>`).join('')}</ul></div>
+      <div><div class="box"><h3>Interested in this car?</h3>
+        <a class="btn green" href="${ask(c)}" target="_blank" rel="noopener">${WA}Ask on WhatsApp</a><a class="btn line" href="${tel(cfg.phone)}">${icon('phone')}Call ${esc(cfg.phone)}</a>
+        <p class="place">${icon('pin')}<span>${esc(cfg.address)}</span></p><button class="link share" data-share="${c.id}">Share this car</button></div>
       <form class="box" data-form="visit" data-car="${c.id}"><h3>Book a viewing</h3><label>Your name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label><label>Day<input name="day" type="date" required></label><button class="btn red">Send on WhatsApp</button></form></div></div></section>
-    <div class="buybar"><p><b>${esc(c.model)}</b><span>${c.sold?'Sold':naira(c.price)}</span></p><a class="btn red" href="${ask(c)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn line" href="${tel(cfg.phone)}">Call</a></div>
+    <div class="buybar"><p><b>${esc(c.model)}</b><span>${c.sold?'Sold':naira(c.price)}</span></p><a class="btn green" href="${ask(c)}" target="_blank" rel="noopener">${WA}WhatsApp</a><a class="btn line round" href="${tel(cfg.phone)}" aria-label="Call">${icon('phone')}</a></div>
     ${more.length?`<section class="floor"><div class="wrap"><h2>More cars</h2>${grid(more)}</div></section>`:''}
     ${c.credits?`<p class="wrap credit">Photos: Wikimedia Commons ${c.credits.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${i+1}</a>`).join(' ')}</p>`:''}`;
 }
@@ -301,7 +318,7 @@ function reveal(){
   e.forEach(x=>io.observe(x));
 }
 const onScroll=()=>{
-  $('header')?.classList.toggle('solid',scrollY>30||!$('.hero,.pagehead'));
+  $('header')?.classList.toggle('solid',scrollY>30||!$('.hero,.pagehead,.viewer'));
   const rt=$('.route');if(rt){const r=rt.getBoundingClientRect();rt.style.setProperty('--f',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)).toFixed(3))}
 };
 addEventListener('scroll',onScroll,{passive:true});
