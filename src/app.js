@@ -25,7 +25,7 @@ const TYPES=['SUV','Sedan','Pickup','Minivan'];
 const PLURAL={Sedan:'Sedans',SUV:'SUVs',Minivan:'Family vans',Pickup:'Pickups'};
 const CONDS=['Brand new','Foreign used','Fairly used'];
 
-let cars=store.get('cars',SEED), cfg=store.get('cfg',SET), leads=store.get('leads',[]), saved=store.get('saved',[]), cmp=[];
+let cars=store.get('cars',SEED), cfg=store.get('cfg',SET), leads=store.get('leads',[]), cmp=[];
 let F={q:'',make:'',type:'',sort:'new'}, inside=false, photos=[], tab0='#/cars';
 
 const car=id=>cars.find(c=>c.id===id);
@@ -41,7 +41,6 @@ const specs=c=>[c.cond,+c.km?Number(c.km).toLocaleString()+' km':'',c.gear,c.fue
 const ICON={
   home:'M3 11l9-7 9 7M5 10v10h14V10',
   cars:'M5 17v2m14-2v2M3 17h18v-5l-3-6H6l-3 6zM3 12h18M7 14.5h.01M17 14.5h.01',
-  heart:'M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 6a4.500 4.500 0 0 1 9 2.500C21 14.500 12 20 12 20Z',
   phone:'M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z',
   menu:'M4 8h16M4 16h16',
   close:'M6 6l12 12M18 6L6 18',
@@ -51,15 +50,14 @@ const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/
 const logo=()=>'<span class="logo">S Fagge <b>Motors</b></span>';
 
 const card=c=>`<article class="card reveal">
-  <div class="media"><a href="#/car/${c.id}" tabindex="-1" aria-hidden="true">${pic(c)}</a>${c.sold?'<span class="soldtag">Sold</span>':''}
-  <button class="heart" data-save="${c.id}" aria-pressed="${saved.includes(c.id)}" aria-label="Save ${esc(title(c))}">${icon('heart')}</button></div>
-  <h3><a href="#/car/${c.id}">${esc(c.make)} ${esc(c.model)}</a></h3>
-  <p class="sub">${[c.year,c.gear,c.fuel==='Ask us'?'':c.fuel].filter(Boolean).map(esc).join(', ')}</p>
+  <a class="media" href="#/car/${c.id}" tabindex="-1" aria-hidden="true">${pic(c)}${c.sold?'<span class="soldtag">Sold</span>':''}<span class="year">${c.year}</span></a>
+  <div class="info"><h3><a href="#/car/${c.id}">${esc(c.make)} ${esc(c.model)}</a></h3>
+  <p class="sub">${[c.gear,c.fuel==='Ask us'?'':c.fuel,c.engine==='Ask us'?'':c.engine].filter(Boolean).map(esc).join(', ')}</p>
   <div class="foot"><strong>${naira(c.price)}</strong><button class="link" data-cmp="${c.id}">${cmp.includes(c.id)?'Added':'Compare'}</button></div>
-  <div class="acts"><a class="btn dark" href="#/car/${c.id}">View details</a><a class="btn line" href="${ask(c)}" target="_blank" rel="noopener">WhatsApp</a></div></article>`;
+  <div class="acts"><a class="btn dark" href="#/car/${c.id}">View details</a><a class="btn line" href="${ask(c)}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`;
 const grid=l=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="empty"><h3>No car matches</h3><p>Change the search, or tell us the car you want.</p><a class="btn dark" href="#/contact">Request a car</a></div>`;
 
-const LINKS=[['#/','Home'],['#/cars','Cars'],['#/about','About us'],['#/saved','Saved cars'],['#/contact','Contact']];
+const LINKS=[['#/','Home'],['#/cars','Cars'],['#/about','About us'],['#/contact','Contact']];
 function shell(html,on){
   const links=l=>l.map(([h,n])=>`<a href="${h}" ${on===h?'aria-current="page"':''}>${n}</a>`).join('');
   return `<header><div class="wrap bar"><a href="#/" aria-label="S Fagge Motors home">${logo()}</a>
@@ -88,15 +86,15 @@ function go(n){
   $$('[data-slide]').forEach((x,i)=>x.setAttribute('aria-pressed',i===slide));
   clearTimeout(timer);if(!still())timer=setTimeout(()=>go(slide+1),6000);
 }
-const hero=()=>`<section class="hero"><div class="wrap">
-  <div class="intro"><h1>Good cars in the heart of Fagge.</h1>
-    <div><p>S Fagge Motors sells cars on Abdullahi Bayero Road, Kano. See one you like, then come and inspect it.</p>
-    <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn line" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div></div>
-  <div class="stage">${SLIDES.map(([k,l],i)=>`<img class="slide ${i?'':'on'}" src="${PHOTOS[k][0][0]}" alt="${l}" ${i?'':'fetchpriority="high"'}>`).join('')}
-    <div class="picks">${SLIDES.map(([k,l],i)=>`<button data-slide="${i}" aria-pressed="${!i}" aria-label="Show ${l}"></button>`).join('')}</div></div>
-  <form class="finder" data-form="find"><label>Brand<select name="make">${opts([...new Set(cars.map(c=>c.make))].sort(),'','Any brand')}</select></label>
+const hero=()=>`<section class="hero"><div class="frame">
+  ${SLIDES.map(([k,l],i)=>`<img class="slide ${i?'':'on'}" src="${PHOTOS[k][0][0]}" alt="${l}" ${i?'':'fetchpriority="high"'}>`).join('')}
+  <div class="wrap words"><h1>Your next car is waiting in Fagge.</h1>
+    <p>Cars for sale at S Fagge Motors, Abdullahi Bayero Road, Kano.</p>
+    <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn glass" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+    <div class="picks">${SLIDES.map(([k,l],i)=>`<button data-slide="${i}" aria-pressed="${!i}" aria-label="Show ${l}"><i></i></button>`).join('')}</div></div></div>
+  <div class="wrap"><form class="finder" data-form="find"><label>Brand<select name="make">${opts([...new Set(cars.map(c=>c.make))].sort(),'','Any brand')}</select></label>
     <label>Type of car<select name="type"><option value="">Any type</option>${TYPES.map(t=>`<option value="${t}">${t==='Minivan'?'Family van':t}</option>`).join('')}</select></label>
-    <button class="btn dark">Show cars</button></form></div></section>`;
+    <button class="btn red">Show cars</button></form></div></section>`;
 
 const request=()=>`<form class="box" data-form="enquiry"><h3>Tell us the car you want</h3>
   <label>Your name<input name="name" required autocomplete="name"></label>
@@ -110,24 +108,25 @@ const find=()=>`<section class="find"><div class="wrap two">
   <iframe title="Map of Abdullahi Bayero Road, Fagge, Kano" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(cfg.address)}&z=15&output=embed"></iframe></div></section>`;
 
 const head=(h,p)=>`<section class="pagehead"><div class="wrap"><h1>${h}</h1>${p?`<p ${p[0]==='#'?'id="count" aria-live="polite"':''}>${p[0]==='#'?'':p}</p>`:''}</div></section>`;
-const aboutBlock=()=>`<section class="about"><div class="wrap two">
-  <div class="photo reveal"><img src="${PHOTOS.rrs[0][0]}" alt="" loading="lazy"></div>
-  <div class="reveal"><h2>About us</h2>
-  <p class="lead">S Fagge Motors is a car dealership on Abdullahi Bayero Road in Fagge, Kano.</p>
-  <p class="lead">We want you to be sure before you pay. Come and see the car, drive it and check its papers.</p>
-  <dl class="facts"><div><dt>Where</dt><dd>Abdullahi Bayero Road, Fagge</dd></div><div><dt>Phone and WhatsApp</dt><dd><a href="${tel(cfg.phone)}">${esc(cfg.phone)}</a></dd></div></dl></div></div></section>`;
-const steps=()=>`<section class="how"><div class="wrap"><h2 class="reveal">How to buy</h2><ol>
-  <li class="reveal"><h3>Pick a car</h3><p>Look through the photos and details.</p></li>
-  <li class="reveal"><h3>Message us</h3><p>Ask if it is available and what it costs.</p></li>
-  <li class="reveal"><h3>Inspect it</h3><p>Come to Fagge. Drive it and check its papers.</p></li>
+const aboutBlock=()=>`<section class="about"><div class="wrap reveal">
+  <h2>About us</h2>
+  <p class="big-text">S Fagge Motors is a car dealership on Abdullahi Bayero Road in Fagge, Kano. We want you to be sure before you pay, so come and see the car, drive it and check its papers.</p>
+  <dl class="facts"><div><dt>What we do</dt><dd>We sell cars</dd></div><div><dt>Where we are</dt><dd>Abdullahi Bayero Road, Fagge</dd></div><div><dt>Phone and WhatsApp</dt><dd><a href="${tel(cfg.phone)}">${esc(cfg.phone)}</a></dd></div></dl></div></section>`;
+const ceo=()=>`<section class="ceo"><div class="wrap"><div class="ceocard reveal">
+  <div class="face">${cfg.ceoPhoto?`<img src="${esc(cfg.ceoPhoto)}" alt="${esc(cfg.ceo||'Chief Executive Officer')}">`:'<svg viewBox="0 0 24 24" role="img" aria-label="Photo coming soon"><circle cx="12" cy="8.500" r="4"/><path d="M4 21c1-5 4.500-7 8-7s7 2 8 7"/></svg>'}</div>
+  <div><h2>${esc(cfg.ceo||'Our CEO')}</h2><p class="role">${cfg.ceo?'Chief Executive Officer, S Fagge Motors':'Chief Executive Officer. Name and photo coming soon.'}</p>${cfg.ceoMsg?`<p>${esc(cfg.ceoMsg)}</p>`:''}</div></div></div></section>`;
+const steps=()=>`<section class="how"><div class="wrap"><h2 class="reveal">The road to your next car</h2><ol class="route"><i aria-hidden="true"></i>
+  <li class="reveal"><h3>Pick a car</h3><p>Look through the photos and details here.</p></li>
+  <li class="reveal"><h3>Message us</h3><p>Ask on WhatsApp if it is available and what it costs.</p></li>
+  <li class="reveal"><h3>Inspect it</h3><p>Come to Fagge. Check the car, drive it and check its papers.</p></li>
   <li class="reveal"><h3>Pay and drive</h3><p>Pay only when you are satisfied.</p></li></ol></div></section>`;
 const enquiry=()=>`<section class="ask"><div class="wrap two"><div class="reveal"><h2>Can't find your car?</h2><p class="lead">Tell us the car you have in mind and your budget. We will reply on WhatsApp.</p><a class="big" href="${tel(cfg.phone)}">${esc(cfg.phone)}</a></div><div class="reveal">${request()}</div></div></section>`;
-const aboutPage=()=>`${head('About S Fagge Motors')}${aboutBlock()}${steps()}${find()}`;
+const aboutPage=()=>`${head('About S Fagge Motors','A car dealership in Fagge, Kano.')}${aboutBlock()}${ceo()}${steps()}${find()}`;
 function home(){
   const stock=cars.filter(c=>!c.sold);
   return `${hero()}
   <section class="floor"><div class="wrap"><div class="head reveal"><h2>Cars in stock</h2><a class="link" href="#/cars">See all ${stock.length}</a></div>${grid(stock.slice(0,6))}</div></section>
-  <section><div class="wrap"><h2 class="reveal">Shop by type</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map(t=>{const c=[...cars].reverse().find(x=>x.type===t&&x.photos[0]);return `<button class="kind reveal" data-type="${t}"><div>${c?pic(c):''}</div><strong>${PLURAL[t]}</strong><span>${stock.filter(x=>x.type===t).length} in stock</span></button>`}).join('')}</div></div></section>
+  <section><div class="wrap"><h2 class="reveal">Shop by type</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map(t=>{const c=[...cars].reverse().find(x=>x.type===t&&x.photos[0]);return `<button class="kind reveal" data-type="${t}">${c?pic(c):''}<strong>${PLURAL[t]}</strong><span>${stock.filter(x=>x.type===t).length} in stock</span></button>`}).join('')}</div></div></section>
   ${aboutBlock()}${steps()}${enquiry()}${find()}`;
 }
 const contact=()=>`${head('Contact us','Call, send a WhatsApp message or visit.')}${enquiry()}${find()}`;
@@ -169,7 +168,6 @@ function compare(){
   const row=(n,f)=>`<tr><th scope="row">${n}</th>${l.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`;
   return `<section><div class="wrap"><div class="head"><h2>Compare</h2><button class="btn line" data-clear>Clear</button></div><div class="scroll"><table>${row('Car',c=>`<a href="#/car/${c.id}">${pic(c)}<b>${esc(title(c))}</b></a>`)}${row('Price',c=>naira(c.price))}${row('Type',c=>esc(c.type))}${row('Engine',c=>esc(c.engine||'Ask us'))}${row('Gearbox',c=>esc(c.gear))}${row('Fuel',c=>esc(c.fuel))}</table></div></div></section>`;
 }
-const savedPage=()=>{const l=cars.filter(c=>saved.includes(c.id));return `${head('Saved cars','Kept on this phone or computer.')}<section class="floor"><div class="wrap">${l.length?grid(l):'<div class="empty"><h3>Nothing saved yet</h3><p>Tap the heart on a car to keep it here.</p><a class="btn dark" href="#/cars">See cars</a></div>'}</div></section>`};
 
 /* ---------- staff dashboard ---------- */
 const login=()=>`<div class="login"><form class="box" data-form="login">${logo()}<h1>Staff sign in</h1>
@@ -196,7 +194,7 @@ function admin(p){
       <label class="full">Short note<textarea name="note" rows="3">${esc(c.note)}</textarea></label><div class="row full"><button class="btn red">Save car</button><a class="btn line" href="#/admin/cars">Cancel</a></div></form>`;
   }
   if(tab==='enquiries')h=`<h1>Enquiries</h1>${leads.map((l,n)=>`<div class="item"><div class="grow"><b>${esc(l.name)}</b>, ${esc(l.phone)}<br>${esc(l.text)}<br><small>${esc(l.at)}</small></div><div class="row"><a class="btn sm dark" href="${tel(l.phone)}">Call</a><a class="btn sm line" href="https://wa.me/${intl(l.phone).slice(1)}" target="_blank" rel="noopener">WhatsApp</a><button class="btn sm line" data-done="${n}">${l.done?'Followed up':'Mark followed up'}</button><button class="btn sm danger" data-del-lead="${n}">Delete</button></div></div>`).join('')||'<p>No enquiries yet. Requests from the website show here.</p>'}`;
-  if(tab==='settings')h=`<h1>Settings</h1><form class="box fields" data-form="cfg">${[['phone','Phone number'],['wa','WhatsApp number, starting 234'],['address','Address']].map(([k,l])=>`<label class="${k==='address'?'full':''}">${l}<input name="${k}" value="${esc(cfg[k])}" required></label>`).join('')}<div class="full"><button class="btn red">Save changes</button></div></form>`;
+  if(tab==='settings')h=`<h1>Settings</h1><form class="box fields" data-form="cfg">${[['phone','Phone number'],['wa','WhatsApp number, starting 234'],['address','Address']].map(([k,l])=>`<label class="${k==='address'?'full':''}">${l}<input name="${k}" value="${esc(cfg[k])}" required></label>`).join('')}<label>CEO name<input name="ceo" value="${esc(cfg.ceo||'')}"></label><label>CEO photo<input type="file" accept="image/*" id="ceoUp"></label><label class="full">Message from the CEO<textarea name="ceoMsg" rows="3">${esc(cfg.ceoMsg||'')}</textarea></label><div class="full"><button class="btn red">Save changes</button></div></form>`;
   const at=tab==='new'||tab==='edit'?'cars':tab;
   return `<div class="adm"><header><div class="wrap bar">${logo()}<a href="#/">View website</a></div>
     <nav class="wrap tabs" aria-label="Dashboard">${[['overview','Overview'],['cars','Cars'],['enquiries','Enquiries'+(fresh?` (${fresh})`:'')],['settings','Settings']].map(([k,n])=>`<a href="#/admin/${k}" ${at===k?'aria-current="page"':''}>${n}</a>`).join('')}</nav></header><main class="wrap">${h}</main></div>`;
@@ -212,7 +210,7 @@ function render(keep){
   const p=location.hash.slice(2).split('/'), r=p[0];
   if(r==='admin')$('#app').innerHTML=admin(p);
   else{
-    const pages={'':home,cars:listing,car:()=>detail(p[1]),compare,saved:savedPage,contact,about:aboutPage};
+    const pages={'':home,cars:listing,car:()=>detail(p[1]),compare,contact,about:aboutPage};
     $('#app').innerHTML=shell((pages[r]||home)(),'#/'+(pages[r]?r:''));
   }
   if(keep!==true)scrollTo(0,0);
@@ -229,7 +227,6 @@ document.addEventListener('click',e=>{
   if('menu' in d||'shut' in d){const o='menu' in d;$('.sheet').classList.toggle('open',o);document.body.classList.toggle('lock',o);$('[data-menu]').setAttribute('aria-expanded',o);(o?$('[data-shut]'):$('[data-menu]')).focus({preventScroll:true})}
   if(d.type){F={q:'',make:'',type:d.type,sort:'new'};location.hash='#/cars'}
   if(d.chip!==undefined){F.type=d.chip;$$('[data-chip]').forEach(x=>x.setAttribute('aria-pressed',x===b));results()}
-  if(d.save){saved=saved.includes(d.save)?saved.filter(x=>x!==d.save):[...saved,d.save];store.set('saved',saved);if(location.hash==='#/saved')render(true);else $$(`[data-save="${d.save}"]`).forEach(x=>x.setAttribute('aria-pressed',saved.includes(d.save)))}
   if(d.cmp){if(cmp.includes(d.cmp))cmp=cmp.filter(x=>x!==d.cmp);else if(cmp.length<3)cmp.push(d.cmp);else return toast('You can compare three cars at a time');$$(`[data-cmp="${d.cmp}"]`).forEach(x=>x.textContent=cmp.includes(d.cmp)?'Added':'Compare');tray()}
   if('clear' in d){cmp=[];render(true)}
   if(d.thumb!==undefined){const t=$('.track');t.scrollTo({left:+d.thumb*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
@@ -240,7 +237,8 @@ document.addEventListener('click',e=>{
   if(d.done!==undefined){leads[+d.done].done=!leads[+d.done].done;store.set('leads',leads);render(true)}
 });
 document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f){F[f]=e.target.value;results()}});
-document.addEventListener('change',async e=>{if(e.target.id!=='up')return;for(const f of e.target.files){if(photos.length>=5){toast('Five photos is the limit');break}try{photos.push(await shrink(f))}catch{toast('That file is not a photo we can read')}}e.target.value='';thumbs()});
+document.addEventListener('change',async e=>{if(e.target.id==='ceoUp'&&e.target.files[0]){try{cfg={...cfg,ceoPhoto:await shrink(e.target.files[0])};toast(store.set('cfg',cfg)?'CEO photo saved':'Storage is full')}catch{toast('That file is not a photo we can read')}return}
+  if(e.target.id!=='up')return;for(const f of e.target.files){if(photos.length>=5){toast('Five photos is the limit');break}try{photos.push(await shrink(f))}catch{toast('That file is not a photo we can read')}}e.target.value='';thumbs()});
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),k=f.dataset.form;
   if(k==='login'){inside=true;return render()}
@@ -254,7 +252,7 @@ document.addEventListener('submit',e=>{
     const n={...old,...v,year:+v.year,price:+v.price,km:+v.km,photos:[...photos]};
     if(String(photos)!==String(old.photos))delete n.credits;
     cars=id?cars.map(c=>c.id===id?n:c):[n,...cars];persist();location.hash='#/admin/cars';return toast('Car saved')}
-  if(k==='cfg'){v.wa=v.wa.replace(/\D/g,'');cfg=v;store.set('cfg',cfg);toast('Changes saved')}
+  if(k==='cfg'){v.wa=v.wa.replace(/\D/g,'');cfg={...cfg,...v};store.set('cfg',cfg);toast('Changes saved')}
 });
 let io;
 function reveal(){
@@ -263,6 +261,9 @@ function reveal(){
   io??=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.01});
   e.forEach(x=>io.observe(x));
 }
-const onScroll=()=>$('header')?.classList.toggle('solid',scrollY>8);
+const onScroll=()=>{
+  $('header')?.classList.toggle('solid',scrollY>30||!$('.hero,.pagehead'));
+  const rt=$('.route');if(rt){const r=rt.getBoundingClientRect();rt.style.setProperty('--f',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)).toFixed(3))}
+};
 addEventListener('scroll',onScroll,{passive:true});
 render();

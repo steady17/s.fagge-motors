@@ -8,12 +8,13 @@ def face(family, name, weights, rng):
 
 LATIN = 'U+0000-00FF,U+2000-206F,U+2122'
 EXT = 'U+0100-024F,U+20A0-20C0'
-fonts = face('Manrope', 'manrope.woff2', '200 800', LATIN) + face('Manrope', 'manrope-ext.woff2', '200 800', EXT)
+fonts = (face('Manrope', 'manrope.woff2', '200 800', LATIN) + face('Manrope', 'manrope-ext.woff2', '200 800', EXT)
+         + face('Outfit', 'outfit.woff2', '100 900', LATIN) + face('Outfit', 'outfit-ext.woff2', '100 900', EXT))
 html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>S Fagge Motors | Cars for sale in Fagge, Kano</title>
 <meta name="description" content="Cars for sale at S Fagge Motors, Abdullahi Bayero Road, Fagge, Kano.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0d0a0a">
 <style>
 {fonts}{(s / 'style.css').read_text()}</style></head><body><div id="app"></div><script>
 {(s / 'app.js').read_text()}</script></body></html>'''
