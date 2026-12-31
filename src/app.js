@@ -3,8 +3,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const PHOTOS={"gle": [["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mercedes-AMG_GLE_53,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0599).jpg/1280px-Mercedes-AMG_GLE_53,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0599).jpg", "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GLE_53%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0599%29.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Mercedes-AMG_GLE_53,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1270).jpg/1280px-Mercedes-AMG_GLE_53,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1270).jpg", "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GLE_53%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1270%29.jpg"], ["https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Mercedes-AMG_GLE_53_4Matic_Genf_2019_1Y7A5712.jpg/1280px-Mercedes-AMG_GLE_53_4Matic_Genf_2019_1Y7A5712.jpg", "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_GLE_53_4Matic_Genf_2019_1Y7A5712.jpg"]], "rrs": [["https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Startech,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0666).jpg/1280px-Startech,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0666).jpg", "https://commons.wikimedia.org/wiki/File:Startech%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0666%29.jpg"]], "ls": [["https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/GIMS_2019,_Le_Grand-Saconnex_(GIMS1334).jpg/1280px-GIMS_2019,_Le_Grand-Saconnex_(GIMS1334).jpg", "https://commons.wikimedia.org/wiki/File:GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1334%29.jpg"]], "rx": [["https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Lexus_RX_450h_L,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0527).jpg/1280px-Lexus_RX_450h_L,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0527).jpg", "https://commons.wikimedia.org/wiki/File:Lexus_RX_450h_L%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0527%29.jpg"]], "rav4": [["https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Toyota_RAV4_Hybrid,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0518).jpg/1280px-Toyota_RAV4_Hybrid,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0518).jpg", "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_Hybrid%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0518%29.jpg"]], "corolla": [["https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Toyota_Corolla_Hybrid_Sedan,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1338).jpg/1280px-Toyota_Corolla_Hybrid_Sedan,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1338).jpg", "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Hybrid_Sedan%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1338%29.jpg"]], "l200": [["https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Mitsubishi_L200,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0722).jpg/1280px-Mitsubishi_L200,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0722).jpg", "https://commons.wikimedia.org/wiki/File:Mitsubishi_L200%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0722%29.jpg"]], "dmax": [["https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Isuzu_D-Max,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1313).jpg/1280px-Isuzu_D-Max,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1313).jpg", "https://commons.wikimedia.org/wiki/File:Isuzu_D-Max%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS1313%29.jpg"]], "vclass": [["https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/2019_Mercedes-Benz_V-Class_(W447)_1X7A1743.jpg/1280px-2019_Mercedes-Benz_V-Class_(W447)_1X7A1743.jpg", "https://commons.wikimedia.org/wiki/File:2019_Mercedes-Benz_V-Class_%28W447%29_1X7A1743.jpg"]]};
 const mem={};
 const store={
-  get(k,d){try{const v=localStorage.getItem('sfm5_'+k);return v?JSON.parse(v):(mem[k]??d)}catch{return mem[k]??d}},
-  set(k,v){mem[k]=v;try{localStorage.setItem('sfm5_'+k,JSON.stringify(v));return true}catch{return false}}
+  get(k,d){try{const v=localStorage.getItem('sfm6_'+k);return v?JSON.parse(v):(mem[k]??d)}catch{return mem[k]??d}},
+  set(k,v){mem[k]=v;try{localStorage.setItem('sfm6_'+k,JSON.stringify(v));return true}catch{return false}}
 };
 const car0=(id,make,model,year,type,engine,note)=>({id,make,model,year,type,engine,note,price:0,cond:'',km:0,gear:'Automatic',fuel:'Petrol',color:'',sold:false,photos:PHOTOS[id].map(p=>p[0]),credits:PHOTOS[id].map(p=>p[1])});
 const SEED=[
@@ -21,6 +21,7 @@ const SEED=[
 ['dmax','l200','vclass'].forEach(i=>SEED.find(c=>c.id===i).fuel='Ask us');
 SEED.forEach(c=>{if(/hybrid/.test(c.engine)){c.fuel='Hybrid';c.engine=c.engine.replace(' hybrid','')}});
 [['gle',95000000,'Foreign used',42000],['ls',88000000,'Fairly used',56000]].forEach(([id,price,cond,km])=>Object.assign(SEED.find(c=>c.id===id),{price,cond,km,color:'Grey',sample:true}));
+['rrs','corolla'].forEach(id=>SEED.find(c=>c.id===id).sold=true);
 const SET={phone:'0806 366 0552',wa:'2348063660552',address:'Abdullahi Bayero Road, Fagge, Kano, Nigeria'};
 const TYPES=['SUV','Sedan','Pickup','Minivan'];
 const PLURAL={Sedan:'Sedans',SUV:'SUVs',Minivan:'Family vans',Pickup:'Pickups'};
@@ -32,11 +33,12 @@ let F={q:'',make:'',type:'',sort:'new'}, inside=false, photos=[], tab0='#/cars';
 const car=id=>cars.find(c=>c.id===id);
 const title=c=>`${c.year} ${c.make} ${c.model}`;
 const naira=n=>+n>0?'₦'+Number(n).toLocaleString('en-NG'):'Ask for price';
+const state=c=>`<span class="state ${c.sold?'sold':''}">${c.sold?'Sold':'For sale'}</span>`;
 const eg=c=>c.sample&&!c.sold?'<small class="eg">Sample</small>':'';
 const wa=t=>`https://wa.me/${cfg.wa}?text=${encodeURIComponent(t)}`;
 const intl=p=>'+234'+String(p).replace(/\D/g,'').replace(/^(234|0)/,'');
 const tel=p=>'tel:'+intl(p);
-const ask=c=>wa(`Hello S Fagge Motors, is the ${title(c)} still available?`);
+const ask=c=>wa(c.sold?`Hello S Fagge Motors, do you have another car like the ${title(c)}?`:`Hello S Fagge Motors, is the ${title(c)} still available?`);
 const pic=(c,i=0,eager)=>c.photos[i]?`<img src="${esc(c.photos[i])}" alt="${esc(title(c))}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`:'<span class="nophoto">Photo coming soon</span>';
 const specs=c=>[c.cond,+c.km?Number(c.km).toLocaleString()+' km':'',c.gear,c.fuel,c.engine].filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join('');
 
@@ -62,7 +64,7 @@ const WA='<svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.
 const logo=()=>'<span class="logo">S Fagge <b>Motors</b></span>';
 
 const card=c=>`<article class="card reveal">
-  <a class="media" href="#/car/${c.id}" tabindex="-1" aria-hidden="true">${pic(c)}${c.sold?'<span class="soldtag">Sold</span>':''}<span class="year">${c.year}</span></a>
+  <a class="media" href="#/car/${c.id}" tabindex="-1" aria-hidden="true">${pic(c)}${state(c)}<span class="year">${c.year}</span></a>
   <div class="info"><h3><a href="#/car/${c.id}">${esc(c.make)} ${esc(c.model)}</a></h3>
   <p class="sub">${[c.cond,c.gear,c.fuel==='Ask us'?'':c.fuel,c.engine==='Ask us'?'':c.engine].filter(Boolean).map(esc).join(', ')}</p>
   <div class="foot"><strong>${naira(c.price)}${eg(c)}</strong><button class="link" data-cmp="${c.id}">${cmp.includes(c.id)?'Added':'Compare'}</button></div>
@@ -120,9 +122,8 @@ const find=()=>`<section class="find"><div class="wrap two">
   <iframe title="Map of Abdullahi Bayero Road, Fagge, Kano" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(cfg.address)}&z=15&output=embed"></iframe></div></section>`;
 
 const head=(h,p)=>`<section class="pagehead"><div class="wrap"><h1>${h}</h1>${p?`<p ${p[0]==='#'?'id="count" aria-live="polite"':''}>${p[0]==='#'?'':p}</p>`:''}</div></section>`;
-const CHECKS=[['Papers','Ask to see the papers and match them with the car.'],['Engine','Start it cold. Listen, and look for smoke or leaks.'],['Body','Walk round in daylight. Look for repainting and rust.'],['Test drive','Try the brakes, gears, steering and air conditioner.']];
-const checks=()=>`<section class="checks"><div class="wrap two"><div class="reveal"><h2>Check before you pay</h2><p class="lead">Tick each one as you go when you visit us.</p></div>
-  <ul>${CHECKS.map(([t,d])=>`<li class="reveal"><label><input type="checkbox"><span><b>${t}</b>${d}</span></label></li>`).join('')}</ul></div></section>`;
+const visit=()=>`<section class="visit"><div class="wrap two"><div class="reveal"><h2>Book a visit</h2><p class="lead">Pick the car and the day, and we will reply on WhatsApp.</p></div>
+  <form class="box reveal" data-form="visit"><label>Car<select name="car" required>${cars.filter(c=>!c.sold).map(c=>`<option value="${esc(c.id)}">${esc(title(c))}</option>`).join('')}</select></label><label>Day<input name="day" type="date" required></label><label>Your name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label><button class="btn red">${WA}Book on WhatsApp</button></form></div></section>`;
 const brands=()=>`<section class="brands"><div class="wrap"><h2 class="reveal">Shop by brand</h2><div class="marks">${[...new Set(cars.filter(c=>!c.sold).map(c=>c.make))].sort().map(m=>`<button data-make="${esc(m)}"><strong>${esc(m)}</strong><span>${cars.filter(c=>c.make===m&&!c.sold).length} in stock</span></button>`).join('')}</div></div></section>`;
 const QA=[['How much are the cars?','Where a price is not shown, send us a WhatsApp message about the car and ask.'],
   ['Can I see the car before paying?','Yes. Come to Abdullahi Bayero Road in Fagge, check the car, drive it and look at its papers.'],
@@ -151,8 +152,8 @@ const aboutPage=()=>`${head('About S Fagge Motors','Brand new, foreign used and 
 function home(){
   const stock=cars.filter(c=>!c.sold);
   return `${hero()}
-  <section class="floor"><div class="wrap"><div class="head reveal"><h2>Cars in stock</h2></div>${grid(stock.slice(0,3))}<p class="all"><a class="btn dark" href="#/cars">View all ${stock.length} cars</a></p></div></section>
-  ${checks()}
+  <section class="floor"><div class="wrap"><div class="head reveal"><h2>Cars in stock</h2></div>${grid([...stock.slice(0,2),...cars.filter(c=>c.sold).slice(0,1),...stock.slice(2)].slice(0,3))}<p class="all"><a class="btn dark" href="#/cars">View all cars</a></p></div></section>
+  ${visit()}
   <section><div class="wrap"><h2 class="reveal">Shop by type</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map(t=>{const c=[...cars].reverse().find(x=>x.type===t&&x.photos[0]);return `<button class="kind reveal" data-type="${t}">${c?pic(c):''}<strong>${PLURAL[t]}</strong><span>${stock.filter(x=>x.type===t).length} in stock</span></button>`}).join('')}</div></div></section>
   ${brands()}${aboutBlock()}${steps()}${faq()}${enquiry()}${find()}`;
 }
@@ -184,13 +185,13 @@ function detail(id){
       <a class="back" href="${esc(tab0)}">← Back</a>
       <div class="gallery"><div class="track" tabindex="0" aria-label="Photos, swipe to see more">${(c.photos.length?c.photos:['']).map((_,i)=>`<figure>${c.photos[i]?`<button class="zoom" data-zoom="${i}" aria-label="View photo ${i+1} full screen">${pic(c,i,!i)}</button>`:pic(c,i,!i)}</figure>`).join('')}</div>
       ${c.photos.length>1?`<div class="thumbs">${c.photos.map((p,i)=>`<button data-thumb="${i}" aria-pressed="${!i}" aria-label="Photo ${i+1}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>`:''}</div>
-      <div class="title"><div><h1>${esc(c.make)} ${esc(c.model)}</h1><p>${esc(c.note)}</p></div><strong class="price">${c.sold?'Sold':naira(c.price)}${eg(c)}</strong></div></div></section>
+      <div class="title"><div>${state(c)}<h1>${esc(c.make)} ${esc(c.model)}</h1><p>${esc(c.note)}</p></div>${c.sold?'':`<strong class="price">${naira(c.price)}${eg(c)}</strong>`}</div></div></section>
     <section class="detail"><div class="wrap two"><div>
       <h2>Car details</h2><ul class="specs">${specs.map(([i,k,v])=>`<li><span>${k}</span><b>${esc(v&&v!=='Ask us'?v:'Ask us')}</b></li>`).join('')}</ul></div>
-      <div><div class="box"><h3>Interested in this car?</h3>
+      <div><div class="box"><h3>${c.sold?'This one is sold. Ask for a similar car.':'Interested in this car?'}</h3>
         <a class="btn green" href="${ask(c)}" target="_blank" rel="noopener">${WA}Ask on WhatsApp</a><a class="btn line" href="${tel(cfg.phone)}">${icon('phone')}Call ${esc(cfg.phone)}</a>
         <p class="place">${icon('pin')}<span>${esc(cfg.address)}</span></p><button class="link share" data-share="${c.id}">Share this car</button></div>
-      <form class="box" data-form="visit" data-car="${c.id}"><h3>Book a viewing</h3><label>Your name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label><label>Day<input name="day" type="date" required></label><button class="btn red">Send on WhatsApp</button></form></div></div></section>
+      ${c.sold?'':`<form class="box" data-form="visit" data-car="${c.id}"><h3>Book a viewing</h3><label>Your name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label><label>Day<input name="day" type="date" required></label><button class="btn red">Send on WhatsApp</button></form>`}</div></div></section>
     <div class="buybar"><p><b>${esc(c.model)}</b><span>${c.sold?'Sold':naira(c.price)}${c.sample&&!c.sold?' (sample)':''}</span></p><a class="btn green" href="${ask(c)}" target="_blank" rel="noopener">${WA}WhatsApp</a><a class="btn line round" href="${tel(cfg.phone)}" aria-label="Call">${icon('phone')}</a></div>
     ${more.length?`<section class="floor"><div class="wrap"><h2>More cars</h2>${grid(more)}</div></section>`:''}
     ${c.credits?`<p class="wrap credit">Photos: Wikimedia Commons ${c.credits.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${i+1}</a>`).join(' ')}</p>`:''}`;
@@ -314,7 +315,7 @@ document.addEventListener('submit',e=>{
   if(k==='login'){inside=true;return render()}
   if(k==='find'){F={q:'',make:v.make,type:v.type,sort:'new'};location.hash='#/cars';return}
   if(k==='visit'||k==='enquiry'){
-    const text=k==='visit'?`I would like to view the ${title(car(f.dataset.car))} on ${v.day}.`:`I am looking for: ${v.wanted}. ${v.info}`;
+    const text=k==='visit'?`I would like to view the ${title(car(v.car||f.dataset.car))} on ${v.day}.`:`I am looking for: ${v.wanted}. ${v.info}`;
     leads.unshift({name:v.name,phone:v.phone,text,at:new Date().toLocaleString('en-NG'),done:false});store.set('leads',leads);
     open(wa(`Hello S Fagge Motors, my name is ${v.name} (${v.phone}). ${text}`),'_blank','noopener');f.reset();return toast('Opening WhatsApp')}
   if(k==='car'){
