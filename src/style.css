@@ -146,6 +146,7 @@ footer{background:#040313;border-top:4px solid var(--sun)}
 .slide.was{clip-path:none;z-index:1}
 .slide.on{clip-path:polygon(-30% 0,100% 0,100% 100%,0 100%);z-index:2;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
 .slide img{object-fit:cover}
+@media(max-width:759px){.slide:first-child img{object-position:74% 60%!important}}
 .slide.on img,.slide.was img{animation:settle 6.5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes settle{from{scale:1.22}to{scale:1.02}}
 .beam{position:absolute;inset:0;background:radial-gradient(60% 30% at 50% 90%,rgba(68,52,224,.65),transparent 70%),linear-gradient(transparent 60%,var(--night) 92%);z-index:3;pointer-events:none}
@@ -167,31 +168,6 @@ footer{background:#040313;border-top:4px solid var(--sun)}
 .hero.paused .dots .on i::after{animation:none;translate:0}
 @keyframes fill{to{translate:0 0}}
 .dots span{display:none}.dots .pause{flex:0 0 44px;border:1px solid rgba(255,255,255,.3);border-radius:4px;text-align:center}
-
-.bands{position:relative;height:130px;overflow:hidden}
-.band{position:absolute;left:-5%;width:110%;top:40px;overflow:hidden;white-space:nowrap;padding:8px 0;font:900 1.9rem var(--display);text-transform:uppercase}
-.band>div{display:inline-flex;gap:28px;animation:slide 26s linear infinite}
-.band span::after{content:"/";margin-left:28px;opacity:.5}
-.band.a{background:var(--sun);color:var(--night);rotate:-4deg;z-index:2}
-.band.b{background:var(--indigo);color:#fff;rotate:4deg}.band.b>div{animation-direction:reverse}
-@keyframes slide{to{translate:-25% 0}}
-
-.drive{padding:0;height:calc(var(--n) * 85svh)}
-.pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip;display:flex;flex-direction:column;justify-content:center;padding:62px 0 var(--dockh,0);background:radial-gradient(70% 45% at 50% 55%,#2A1F8F,var(--night) 75%)}
-.drive-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:8px}.drive-head h2{margin:0}
-.drive-head p{font:800 1.3rem var(--display);color:var(--mute)}.drive-head b{font-size:2.6rem;color:var(--sun)}
-.track2{display:flex;translate:calc(var(--x,0) * -100%) 0}
-.stop{flex:0 0 100%;position:relative;padding-top:13vw}
-.giant{position:absolute;top:0;left:0;width:100%;text-align:center;white-space:nowrap;font:900 min(calc(185vw / var(--len)),15rem)/1 var(--display);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,190,26,.75);translate:calc(var(--o,0) * 45%) 0}
-.stop-shot{display:block;position:relative;width:100%;max-width:980px;margin-inline:auto;aspect-ratio:4/3;max-height:44svh;mask-image:radial-gradient(closest-side,#000 72%,transparent 100%),linear-gradient(#000,#000);mask-size:125% 135%,100% 0;mask-position:center;mask-repeat:no-repeat}
-.stop-shot img{width:100%;height:100%;object-fit:cover;scale:calc(1 - max(var(--o,0),var(--o,0) * -1) * .25);rotate:calc(var(--o,0) * 4deg)}
-.stop-info{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-top:6px}
-.stop-info p{color:var(--mute);font-weight:700}.stop-info h3{font-size:clamp(2rem,7vw,3.4rem);text-transform:uppercase}
-.stop-info .btn{white-space:nowrap}
-.road{position:relative;height:30px;margin-top:26px}
-.road i{position:absolute;left:0;right:0;bottom:3px;height:3px;background:repeating-linear-gradient(90deg,var(--mute) 0 18px,transparent 18px 32px)}
-.road svg{position:absolute;bottom:2px;left:calc(var(--p,0) * (100% - 58px));width:58px;height:26px;fill:var(--sun);stroke:none}
-.road circle{fill:var(--night);stroke:var(--sun);stroke-width:3}
 
 .kinds{display:grid;gap:16px}
 .kind{position:relative;height:250px;border:0;padding:0;overflow:hidden;border-radius:10px;cursor:pointer;color:#fff;text-align:left;background:var(--panel)}
@@ -255,17 +231,35 @@ table,.stat,.item{background:var(--panel)}
 @keyframes ignite{0%,12%{opacity:0}16%{opacity:1}22%{opacity:.1}34%{opacity:1}40%{opacity:.35}55%,100%{opacity:1}}
 @keyframes draw{from{scale:0 1}}
 
-@media(max-width:759px){.pin{--dockh:62px}}
 @media(min-width:760px){
   .words h1 span,.words h1 span+span{display:inline;font-size:13.4cqw}.words h1 span+span{margin-left:.22em}
   .words{padding-top:100px}
   .slides{inset:0;mask-image:none}
   .beam{background:linear-gradient(rgba(7,6,26,.55),transparent 35%,transparent 55%,var(--night) 97%),radial-gradient(70% 45% at 50% 100%,rgba(68,52,224,.6),transparent 70%)}
   .under{padding-bottom:36px}.dots span{display:inline}
-  .pin{padding-top:70px}.stop{padding-top:6vw}.giant{font-size:min(calc(150vw / var(--len)),15rem)}.stop-shot{max-height:46svh;aspect-ratio:16/9}
   .kinds{grid-template-columns:1fr 1fr}.kind{height:380px}
 }
 @media(prefers-reduced-motion:reduce){
-  .reveal,.reveal.wipe{opacity:1;translate:none;clip-path:none}
-  .drive{height:auto}.pin{position:static;height:auto;padding-block:60px}.track2{display:grid;translate:none;gap:40px}.road{display:none}
+  .reveal,.reveal.wipe{opacity:1;translate:none;clip-path:none!important}
 }
+
+/* still grid of cars */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px}
+.tile{text-decoration:none;min-width:0}
+.tile div{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--panel);margin-bottom:8px}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile p{color:var(--mute);font-size:13px;font-weight:700}
+.tile h3{font-size:1.5rem;text-transform:uppercase}
+.tile strong{font-size:14px;color:var(--mute)}
+.more{margin-top:28px;text-align:center}
+.about{background:var(--panel)}
+.facts{list-style:none;align-self:center}
+.facts li{border-top:1px solid var(--line);padding:16px 0;font-weight:700;font-size:1.15rem}
+.facts span{display:block;color:var(--mute);font-size:14px;font-weight:500}
+.kinds{grid-template-columns:1fr 1fr;gap:12px}.kind{height:170px}.kind:first-child{grid-column:1/-1}
+.kind strong{font-size:2.3rem}
+/* no yellow at the bottom of the page */
+.find{background:var(--panel);color:#fff}.find .indigo{background:var(--indigo)}.find .line{color:#fff}
+footer{border-top:1px solid var(--line)}footer .sign{color:#fff}
+.dock a[aria-current]{color:#fff;box-shadow:inset 0 3px #fff}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(4,1fr)}.kinds{grid-template-columns:repeat(6,1fr)}.kind{grid-column:span 2;height:280px}.kind:first-child,.kind:nth-child(2){grid-column:span 3}}
