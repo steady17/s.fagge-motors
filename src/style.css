@@ -355,10 +355,6 @@ legend{float:left;width:100%}legend+*{clear:both}
 }
 .stat strong{font-size:clamp(1.6rem,7vw,2.2rem);white-space:nowrap}
 
-.visit{background:var(--ink);color:#fff}
-.visit .lead{color:#bcb1af}
-.visit .box{color:var(--ink);border:0;border-radius:24px}
-.visit+section.brands{padding-top:clamp(56px,8vw,104px)}
 .state{position:absolute;left:14px;top:14px;z-index:1;font-size:.8rem;font-weight:800;padding:5px 14px;border-radius:99px;background:#128c4a;color:#fff}
 .state.sold{background:var(--red)}
 .media:has(.state.sold) img{filter:grayscale(.7)}

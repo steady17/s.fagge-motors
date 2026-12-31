@@ -124,8 +124,6 @@ const find=()=>`<section class="find"><div class="wrap two">
   <iframe title="Map of Abdullahi Bayero Road, Fagge, Kano" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(cfg.address)}&z=15&output=embed"></iframe></div></section>`;
 
 const head=(h,p)=>`<section class="pagehead"><div class="wrap"><h1>${h}</h1>${p?`<p ${p[0]==='#'?'id="count" aria-live="polite"':''}>${p[0]==='#'?'':p}</p>`:''}</div></section>`;
-const visit=()=>`<section class="visit"><div class="wrap two"><div class="reveal"><h2>Book a visit</h2><p class="lead">Pick the car and the day, and we will reply on WhatsApp.</p></div>
-  <form class="box reveal" data-form="visit"><label>Car<select name="car" required>${cars.filter(c=>!c.sold).map(c=>`<option value="${esc(c.id)}">${esc(title(c))}</option>`).join('')}</select></label><label>Day<input name="day" type="date" required></label><label>Your name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label><button class="btn red">${WA}Book on WhatsApp</button></form></div></section>`;
 const brands=()=>`<section class="brands"><div class="wrap"><h2 class="reveal">Shop by brand</h2><div class="marks">${[...new Set(cars.filter(c=>!c.sold).map(c=>c.make))].sort().map(m=>`<button data-make="${esc(m)}"><strong>${esc(m)}</strong><span>${cars.filter(c=>c.make===m&&!c.sold).length} in stock</span></button>`).join('')}</div></div></section>`;
 const QA=[['How much are the cars?','Where a price is not shown, send us a WhatsApp message about the car and ask.'],
   ['Can I see the car before paying?','Yes. Come to Abdullahi Bayero Road in Fagge, check the car, drive it and look at its papers.'],
@@ -155,7 +153,6 @@ function home(){
   const stock=cars.filter(c=>!c.sold);
   return `${hero()}
   <section class="floor"><div class="wrap"><div class="head reveal"><h2>Cars in stock</h2></div>${grid([...stock.slice(0,2),...cars.filter(c=>c.sold).slice(0,1),...stock.slice(2)].slice(0,3))}<p class="all"><a class="btn dark" href="#/cars">View all cars</a></p></div></section>
-  ${visit()}
   <section><div class="wrap"><h2 class="reveal">Shop by type</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map(t=>{const c=[...cars].reverse().find(x=>x.type===t&&x.photos[0]);return `<button class="kind reveal" data-type="${t}">${c?pic(c):''}<strong>${PLURAL[t]}</strong><span>${stock.filter(x=>x.type===t).length} in stock</span></button>`}).join('')}</div></div></section>
   ${brands()}${aboutBlock()}${steps()}${faq()}${enquiry()}${find()}`;
 }
@@ -317,7 +314,7 @@ document.addEventListener('submit',e=>{
   if(k==='login'){inside=true;return render()}
   if(k==='find'){F={q:'',make:v.make,type:v.type,sort:'new'};location.hash='#/cars';return}
   if(k==='visit'||k==='enquiry'){
-    const text=k==='visit'?`I would like to view the ${title(car(v.car||f.dataset.car))} on ${v.day}.`:`I am looking for: ${v.wanted}. ${v.info}`;
+    const text=k==='visit'?`I would like to view the ${title(car(f.dataset.car))} on ${v.day}.`:`I am looking for: ${v.wanted}. ${v.info}`;
     leads.unshift({name:v.name,phone:v.phone,text,at:new Date().toLocaleString('en-NG'),done:false});store.set('leads',leads);
     open(wa(`Hello S Fagge Motors, my name is ${v.name} (${v.phone}). ${text}`),'_blank','noopener');f.reset();return toast('Opening WhatsApp')}
   if(k==='car'){
