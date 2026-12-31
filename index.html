@@ -215,6 +215,52 @@ header:not(.solid)~.fab{opacity:0;visibility:hidden}
   .words{padding-top:calc(66px + 66vw)}
   .hero h1{font-size:2.7rem}
 }
+
+.spot{background:var(--ink);color:#fff}
+.spot .stage{display:grid;gap:22px}
+.spot .shot{display:block;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#1a1414}
+.spot .shot img{width:100%;height:100%;object-fit:cover;animation:settle .8s ease-out}
+@keyframes settle{from{opacity:0;transform:scale(1.08)}}
+.spot h3{font-size:clamp(2rem,4vw,3rem);margin-bottom:8px}
+.spot .say p{color:#bcb1af}
+.spot dl{display:grid;grid-template-columns:1fr 1fr;margin:20px 0 24px}
+.spot dl div{border-top:1px solid rgba(255,255,255,.16);padding:12px 0}
+.spot dt{color:#a99e9c;font-size:.82rem}.spot dd{font:600 1.25rem Outfit,sans-serif}
+.choose{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+.choose button{padding:0;text-align:left;min-width:0;opacity:.6;transition:opacity .2s}
+.choose button:hover,.choose [aria-pressed=true]{opacity:1}
+.choose img,.choose .nophoto{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:2px solid transparent}
+.choose [aria-pressed=true] img{border-color:var(--glow)}
+.choose span{display:block;font-size:.76rem;font-weight:700;margin-top:6px;line-height:1.25}
+.brands{padding-top:0}
+.marks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.marks button{border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;transition:background-color .2s,color .2s,border-color .2s}
+.marks button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.marks strong{display:block;font:600 1.3rem Outfit,sans-serif}
+.marks span{font-size:.84rem;opacity:.7}
+.faq .two{align-items:start;gap:12px}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:700;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.8rem/1 Outfit,sans-serif;color:var(--red)}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);padding-bottom:20px}
+.zoom{display:block;width:100%;height:100%;padding:0;cursor:zoom-in}
+.share{align-self:center}
+.light{margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:var(--ink);color:#fff;padding:16px}
+.light[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.light img{max-width:100%;max-height:70vh;object-fit:contain;border-radius:12px}
+.light div{display:flex;gap:8px}
+.light button{min-height:48px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.3)}
+.buybar{display:none}
+@media(max-width:759px){
+  .buybar{display:flex;align-items:center;gap:8px;position:fixed;inset:auto 8px calc(8px + env(safe-area-inset-bottom));z-index:7;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 8px 8px 20px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+  .buybar p{flex:1;min-width:0;line-height:1.25}.buybar b,.buybar span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.buybar span{font-size:.82rem;color:var(--mute)}
+  .buybar .btn{min-height:46px;padding:0 18px}
+  main:has(.buybar)~.fab{display:none}
+  main:has(.buybar)~.tray{bottom:88px}
+}
+@media(min-width:760px){.spot .stage{grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}.choose{max-width:640px;gap:12px}}
 </style></head><body><div id="app"></div><script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -326,6 +372,24 @@ const find=()=>`<section class="find"><div class="wrap two">
   <iframe title="Map of Abdullahi Bayero Road, Fagge, Kano" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(cfg.address)}&z=15&output=embed"></iframe></div></section>`;
 
 const head=(h,p)=>`<section class="pagehead"><div class="wrap"><h1>${h}</h1>${p?`<p ${p[0]==='#'?'id="count" aria-live="polite"':''}>${p[0]==='#'?'':p}</p>`:''}</div></section>`;
+/* featured car: the visitor picks which one */
+let spot=0;
+const spotCars=()=>cars.filter(c=>!c.sold&&c.photos[0]).slice(0,4);
+function spotlight(){
+  const l=spotCars();if(!l.length)return '';spot=Math.min(spot,l.length-1);const c=l[spot];
+  return `<section class="spot"><div class="wrap"><h2>Take a closer look</h2><div class="stage">
+    <a class="shot" href="#/car/${c.id}">${pic(c)}</a>
+    <div class="say"><h3>${esc(c.make)} ${esc(c.model)}</h3><p>${esc(c.note)}</p>
+      <dl>${[['Year',c.year],['Engine',c.engine||'Ask us'],['Fuel',c.fuel],['Price',naira(c.price)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="row"><a class="btn red" href="${ask(c)}" target="_blank" rel="noopener">Ask about this car</a><a class="btn glass" href="#/car/${c.id}">All photos</a></div></div></div>
+    <div class="choose" role="group" aria-label="Choose a car">${l.map((x,i)=>`<button data-spot="${i}" aria-pressed="${i===spot}">${pic(x)}<span>${esc(x.model)}</span></button>`).join('')}</div></div></section>`;
+}
+const brands=()=>`<section class="brands"><div class="wrap"><h2 class="reveal">Shop by brand</h2><div class="marks">${[...new Set(cars.filter(c=>!c.sold).map(c=>c.make))].sort().map(m=>`<button data-make="${esc(m)}"><strong>${esc(m)}</strong><span>${cars.filter(c=>c.make===m&&!c.sold).length} in stock</span></button>`).join('')}</div></div></section>`;
+const QA=[['How much are the cars?','Where a price is not shown, send us a WhatsApp message about the car and ask.'],
+  ['Can I see the car before paying?','Yes. Come to Abdullahi Bayero Road in Fagge, check the car, drive it and look at its papers.'],
+  ['What if I do not see the car I want?','Send us the make, year and your budget with the form on this page.'],
+  ['Is the car still available?','Cars can sell at any time, so message us before you travel.']];
+const faq=()=>`<section class="faq"><div class="wrap two"><h2 class="reveal">Questions people ask</h2><div>${QA.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
 const aboutBlock=()=>`<section class="about"><div class="wrap reveal">
   <h2>About us</h2>
   <p class="big-text">S Fagge Motors is a car dealership on Abdullahi Bayero Road in Fagge, Kano. We want you to be sure before you pay, so come and see the car, drive it and check its papers.</p>
@@ -344,8 +408,9 @@ function home(){
   const stock=cars.filter(c=>!c.sold);
   return `${hero()}
   <section class="floor"><div class="wrap"><div class="head reveal"><h2>Cars in stock</h2><a class="link" href="#/cars">See all ${stock.length}</a></div>${grid(stock.slice(0,6))}</div></section>
+  ${spotlight()}
   <section><div class="wrap"><h2 class="reveal">Shop by type</h2><div class="kinds">${TYPES.filter(t=>cars.some(c=>c.type===t)).map(t=>{const c=[...cars].reverse().find(x=>x.type===t&&x.photos[0]);return `<button class="kind reveal" data-type="${t}">${c?pic(c):''}<strong>${PLURAL[t]}</strong><span>${stock.filter(x=>x.type===t).length} in stock</span></button>`}).join('')}</div></div></section>
-  ${aboutBlock()}${steps()}${enquiry()}${find()}`;
+  ${brands()}${aboutBlock()}${steps()}${faq()}${enquiry()}${find()}`;
 }
 const contact=()=>`${head('Contact us','Call, send a WhatsApp message or visit.')}${enquiry()}${find()}`;
 
@@ -370,13 +435,14 @@ function detail(id){
   const more=cars.filter(x=>x.id!==id&&!x.sold).slice(0,3);
   return `<section class="viewer"><div class="wrap">
       <a class="back" href="${esc(tab0)}">← Back</a>
-      <div class="track" tabindex="0" aria-label="Photos, swipe to see more">${(c.photos.length?c.photos:['']).map((_,i)=>`<figure>${pic(c,i,!i)}</figure>`).join('')}</div>
+      <div class="track" tabindex="0" aria-label="Photos, swipe to see more">${(c.photos.length?c.photos:['']).map((_,i)=>`<figure>${c.photos[i]?`<button class="zoom" data-zoom="${i}" aria-label="View photo ${i+1} full screen">${pic(c,i,!i)}</button>`:pic(c,i,!i)}</figure>`).join('')}</div>
       ${c.photos.length>1?`<div class="thumbs">${c.photos.map((p,i)=>`<button data-thumb="${i}" aria-pressed="${!i}" aria-label="Photo ${i+1}"><img src="${esc(p)}" alt=""></button>`).join('')}</div>`:''}</div></section>
     <section><div class="wrap two detail"><div><h1>${esc(title(c))}</h1><p>${esc(c.note)}</p>
       <dl>${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>
       <div><div class="box"><strong class="price">${c.sold?'Sold':naira(c.price)}</strong>
-        <a class="btn wa" href="${ask(c)}" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn line" href="${tel(cfg.phone)}">Call ${esc(cfg.phone)}</a></div>
+        <a class="btn wa" href="${ask(c)}" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn line" href="${tel(cfg.phone)}">Call ${esc(cfg.phone)}</a><button class="link share" data-share="${c.id}">Share this car</button></div>
       <form class="box" data-form="visit" data-car="${c.id}"><h3>Book a viewing</h3><label>Your name<input name="name" required autocomplete="name"></label><label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label><label>Day<input name="day" type="date" required></label><button class="btn red">Send on WhatsApp</button></form></div></div></section>
+    <div class="buybar"><p><b>${esc(c.model)}</b><span>${c.sold?'Sold':naira(c.price)}</span></p><a class="btn red" href="${ask(c)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn line" href="${tel(cfg.phone)}">Call</a></div>
     ${more.length?`<section class="floor"><div class="wrap"><h2>More cars</h2>${grid(more)}</div></section>`:''}
     ${c.credits?`<p class="wrap credit">Photos: Wikimedia Commons ${c.credits.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${i+1}</a>`).join(' ')}</p>`:''}`;
 }
@@ -435,13 +501,32 @@ function render(keep){
   if(r==='cars')results();
   thumbs();tray();reveal();clearTimeout(timer);if($('.hero'))go(0);onScroll();
 }
+function viewer(n){
+  const c=car(location.hash.split('/')[2]);if(!c)return;
+  const v=document.createElement('dialog');v.className='light';v.setAttribute('aria-label','Photos of '+title(c));
+  const show=i=>{n=(i+c.photos.length)%c.photos.length;v.querySelector('img').src=c.photos[n];v.querySelector('p').textContent=`${n+1} of ${c.photos.length}`};
+  v.innerHTML=`<img alt="${esc(title(c))}"><p></p><div><button value="prev">Previous</button><button value="shut">Close</button><button value="next">Next</button></div>`;
+  v.addEventListener('click',e=>{e.stopPropagation();const k=e.target.value;if(k==='shut')v.close();if(k==='prev')show(n-1);if(k==='next')show(n+1)});
+  v.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)});
+  let x=0;v.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+  v.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)show(n+(d<0?1:-1))});
+  v.addEventListener('close',()=>v.remove());document.body.append(v);show(n);v.showModal();
+}
+async function share(c){
+  const data={title:title(c)+' at S Fagge Motors',url:location.href};
+  try{if(navigator.share)return await navigator.share(data);await navigator.clipboard.writeText(data.url);toast('Link copied')}catch(e){if(e.name!=='AbortError')toast('Copy the link from your address bar')}
+}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.sheet.open'))$('[data-shut]').click()});
 document.addEventListener('click',e=>{if(e.target.closest('.sheet a')){$('.sheet').classList.remove('open');document.body.classList.remove('lock')}});
-addEventListener('hashchange',e=>{const old=new URL(e.oldURL).hash;if(!old.startsWith('#/car/'))tab0=old||'#/';render()});
+addEventListener('hashchange',e=>{const old=new URL(e.oldURL).hash;if(!old.startsWith('#/car/'))tab0=old||'#/';$('.light')?.close();document.startViewTransition&&!still()?document.startViewTransition(()=>render()):render()});
 document.addEventListener('scroll',e=>{const t=e.target;if(!t.classList?.contains('track'))return;const i=Math.round(t.scrollLeft/t.clientWidth);$$('.viewer .thumbs button').forEach((x,n)=>x.setAttribute('aria-pressed',n===i))},true);
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.slide!==undefined)go(+d.slide);
+  if(d.spot!==undefined){spot=+d.spot;const t=document.createElement('template');t.innerHTML=spotlight();$('.spot').replaceWith(t.content);$(`[data-spot="${spot}"]`).focus({preventScroll:true})}
+  if(d.make){F={q:'',make:d.make,type:'',sort:'new'};location.hash='#/cars'}
+  if(d.zoom!==undefined)viewer(+d.zoom);
+  if(d.share)share(car(d.share));
   if('menu' in d||'shut' in d){const o='menu' in d;$('.sheet').classList.toggle('open',o);document.body.classList.toggle('lock',o);$('[data-menu]').setAttribute('aria-expanded',o);(o?$('[data-shut]'):$('[data-menu]')).focus({preventScroll:true})}
   if(d.type){F={q:'',make:'',type:d.type,sort:'new'};location.hash='#/cars'}
   if(d.chip!==undefined){F.type=d.chip;$$('[data-chip]').forEach(x=>x.setAttribute('aria-pressed',x===b));results()}
