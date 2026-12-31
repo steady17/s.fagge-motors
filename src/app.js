@@ -254,7 +254,7 @@ let io;
 function reveal(){
   const e=$$('.reveal:not(.in)');
   if(!('IntersectionObserver' in window))return e.forEach(x=>x.classList.add('in'));
-  io??=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  io??=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.01});
   e.forEach(x=>io.observe(x));
 }
 const clamp=v=>Math.max(0,Math.min(1,v));
