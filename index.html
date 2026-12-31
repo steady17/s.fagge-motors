@@ -401,6 +401,8 @@ SEED.forEach(c=>{if(/hybrid/.test(c.engine)){c.fuel='Hybrid';c.engine=c.engine.r
 const SET={phone:'0806 366 0552',wa:'2348063660552',address:'Abdullahi Bayero Road, Fagge, Kano, Nigeria'};
 const TYPES=['SUV','Sedan','Pickup','Minivan'];
 const PLURAL={Sedan:'Sedans',SUV:'SUVs',Minivan:'Family vans',Pickup:'Pickups'};
+const BRANDS=['Acura','Audi','BMW','Cadillac','Changan','Chery','Chevrolet','Chrysler','Dodge','Ford','GAC','Geely','GMC','Honda','Hyundai','Infiniti','Innoson','Isuzu','Jaguar','Jeep','Kia','Land Rover','Lexus','Lincoln','Mazda','Mercedes-Benz','Mini','Mitsubishi','Nissan','Peugeot','Porsche','Renault','Subaru','Suzuki','Tesla','Toyota','Volkswagen','Volvo'];
+const makes=()=>[...new Set([...BRANDS,...cars.map(c=>c.make)])].sort((a,b)=>a.localeCompare(b));
 const CONDS=['Brand new','Foreign used','Fairly used'];
 
 let cars=store.get('cars',SEED), cfg=store.get('cfg',SET), leads=store.get('leads',[]), cmp=[];
@@ -482,7 +484,7 @@ const hero=()=>`<section class="hero"><div class="frame">
     <p>Cars for sale at S Fagge Motors, Abdullahi Bayero Road, Kano.</p>
     <div class="row"><a class="btn red" href="#/cars">Browse cars</a><a class="btn glass" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">${WA}Chat on WhatsApp</a></div>
     <div class="picks">${SLIDES.map(([k,l],i)=>`<button data-slide="${i}" aria-pressed="${!i}" aria-label="Show ${l}"><i></i></button>`).join('')}</div></div></div>
-  <div class="wrap"><form class="finder" data-form="find"><label>Brand<select name="make">${opts([...new Set(cars.map(c=>c.make))].sort(),'','Any brand')}</select></label>
+  <div class="wrap"><form class="finder" data-form="find"><label>Brand<select name="make">${opts(makes(),'','Any brand')}</select></label>
     <label>Type of car<select name="type"><option value="">Any type</option>${TYPES.map(t=>`<option value="${t}">${t==='Minivan'?'Family van':t}</option>`).join('')}</select></label>
     <button class="btn red">Show cars</button></form></div></section>`;
 
@@ -543,7 +545,7 @@ const listing=()=>`${head('Our cars','#')}
   <section class="floor"><div class="wrap">
     <input class="search" data-f="q" type="search" value="${esc(F.q)}" placeholder="Search, for example Corolla" aria-label="Search cars">
     <div class="chips" role="group" aria-label="Type of car">${[['','All'],...TYPES.filter(t=>t===F.type||cars.some(c=>c.type===t)).map(t=>[t,PLURAL[t]])].map(([v,n])=>`<button data-chip="${v}" aria-pressed="${F.type===v}">${n}</button>`).join('')}</div>
-    <div class="filters"><label>Brand<select data-f="make">${opts([...new Set(cars.map(c=>c.make))].sort(),F.make,'All brands')}</select></label>
+    <div class="filters"><label>Brand<select data-f="make">${opts(makes(),F.make,'All brands')}</select></label>
     <label>Sort by<select data-f="sort"><option value="new">Newest year</option><option value="low" ${F.sort==='low'?'selected':''}>Lowest price</option><option value="high" ${F.sort==='high'?'selected':''}>Highest price</option></select></label></div>
     <div id="results"></div></div></section>`;
 function results(){
@@ -612,7 +614,7 @@ function admin(p){
     const i=(n,l,t='text',x='')=>`<label>${l}<input name="${n}" type="${t}" value="${esc(c[n]||'')}" ${x}></label>`;
     const s=(n,l,a,all)=>`<label>${l}<select name="${n}">${opts(a,c[n],all)}</select></label>`;
     h=`${top(c.id?'Edit car':'Add a car',c.id?esc(title(c)):'Fill in what you know. You can add the rest later.',false)}<form data-form="car" data-car="${c.id||''}">
-      <fieldset class="panel fields"><legend>The car</legend>${i('make','Brand','text','required')}${i('model','Model','text','required')}${i('year','Year','number','required min="1990" max="'+(new Date().getFullYear()+1)+'"')}${s('type','Type',TYPES)}${i('price','Price in naira','number','min="0" placeholder="Blank shows Ask for price"')}${s('cond','Condition',CONDS,'Not stated')}</fieldset>
+      <fieldset class="panel fields"><legend>The car</legend>${i('make','Brand','text','required list="brands"')}<datalist id="brands">${makes().map(m=>`<option value="${esc(m)}">`).join('')}</datalist>${i('model','Model','text','required')}${i('year','Year','number','required min="1990" max="'+(new Date().getFullYear()+1)+'"')}${s('type','Type',TYPES)}${i('price','Price in naira','number','min="0" placeholder="Blank shows Ask for price"')}${s('cond','Condition',CONDS,'Not stated')}</fieldset>
       <fieldset class="panel fields"><legend>Details</legend>${i('km','Mileage (km)','number','min="0"')}${s('gear','Gearbox',['Automatic','Manual'])}${s('fuel','Fuel',['Petrol','Diesel','Hybrid'])}${i('engine','Engine')}${i('color','Colour')}<label class="full">Short note<textarea name="note" rows="3">${esc(c.note)}</textarea></label></fieldset>
       <fieldset class="panel"><legend>Photos</legend><label class="drop">Choose up to 5 photos<input type="file" accept="image/*" multiple id="up"></label><div class="thumbs" id="prev"></div></fieldset>
       <div class="row"><button class="btn red">Save car</button><a class="btn line" href="#/admin/cars">Cancel</a></div></form>`;
