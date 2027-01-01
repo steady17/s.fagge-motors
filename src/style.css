@@ -359,3 +359,4 @@ legend{float:left;width:100%}legend+*{clear:both}
 .state.sold{background:var(--red)}
 .media:has(.state.sold) img{filter:grayscale(.7)}
 .viewer .title .state{position:static;display:inline-block;margin-bottom:12px}
+.social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}.social p{margin:0;font-weight:700}.social a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-weight:700;text-decoration:none}

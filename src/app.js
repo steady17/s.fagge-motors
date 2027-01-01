@@ -73,6 +73,12 @@ const card=c=>`<article class="card reveal">
   <div class="acts"><a class="btn dark" href="#/car/${c.id}">View details</a><a class="btn green round" href="${ask(c)}" target="_blank" rel="noopener" aria-label="Ask about the ${esc(title(c))} on WhatsApp">${WA}</a></div></div></article>`;
 const grid=l=>l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="empty"><h3>No car matches</h3><p>Change the search, or tell us the car you want.</p><a class="btn dark" href="#/contact">Request a car</a></div>`;
 
+/* social accounts: only the ones filled in Settings are shown */
+const SOCIAL=[['instagram','Instagram','https://instagram.com/'],['facebook','Facebook','https://facebook.com/'],['tiktok','TikTok','https://tiktok.com/@']];
+const socials=()=>SOCIAL.map(([k,n,base])=>{let v=(cfg[k]||'').trim();if(!v)return '';
+  if(!/^https?:\/\//i.test(v))v=/\.com\//i.test(v)?'https://'+v:base+encodeURIComponent(v.replace(/^@/,''));
+  return `<a href="${esc(v)}" target="_blank" rel="noopener">${n}</a>`}).join('');
+
 const LINKS=[['#/','Home'],['#/cars','Cars'],['#/about','About us'],['#/contact','Contact']];
 function shell(html,on){
   const links=l=>l.map(([h,n])=>`<a href="${h}" ${on===h?'aria-current="page"':''}>${n}</a>`).join('');
@@ -85,7 +91,7 @@ function shell(html,on){
   <main>${html}</main>
   <footer><div class="wrap"><div class="cols"><div>${logo()}<p>${esc(cfg.address)}</p></div>
     <p>${links(LINKS.slice(1,3))}</p>
-    <p><a href="${tel(cfg.phone)}">${esc(cfg.phone)}</a><a href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">WhatsApp</a></p></div>
+    <p><a href="${tel(cfg.phone)}">${esc(cfg.phone)}</a><a href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener">WhatsApp</a></p>${socials()?`<p>${socials()}</p>`:''}</div>
     <p class="fine">© ${new Date().getFullYear()} S Fagge Motors</p></div></footer>
   <div class="tray" aria-live="polite"></div>
   <a class="fab" href="${wa('Hello S Fagge Motors')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA}</a>`;
@@ -159,6 +165,7 @@ function home(){
 const way=(cls,ic,h,p,href,out)=>`<a class="way ${cls}" href="${href}" ${out?'target="_blank" rel="noopener"':''}><i>${ic}</i><h2>${h}</h2><p>${p}</p></a>`;
 const contact=()=>`${head('Talk to us','Choose the easiest way for you.')}
   <section class="ways"><div class="wrap">${way('wa',WA,'WhatsApp','Ask about any car',wa('Hello S Fagge Motors'),1)}${way('',icon('phone'),'Call',esc(cfg.phone),tel(cfg.phone))}${way('',icon('pin'),'Visit',esc(cfg.address),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('S Fagge Motors, '+cfg.address),1)}</div></section>
+  ${socials()?`<div class="wrap social"><p>Follow us</p>${socials()}</div>`:''}
   ${enquiry()}${find()}`;
 
 const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
@@ -243,8 +250,9 @@ function admin(p){
   if(tab==='enquiries')h=`${top('Enquiries',fresh?`${fresh} waiting for a reply`:'Nothing waiting',false)}<div class="cards">${leads.map(lead).join('')||none}</div>`;
   if(tab==='settings'){
     const f=(k,l,x='')=>`<label class="${x}">${l}<input name="${k}" value="${esc(cfg[k]||'')}" ${k==='ceo'?'':'required'}></label>`;
-    h=`${top('Settings','Your contact details and CEO',false)}<form data-form="cfg">
+    h=`${top('Settings','Your contact details, social media and CEO',false)}<form data-form="cfg">
       <fieldset class="panel fields"><legend>Contact</legend>${f('phone','Phone number')}${f('wa','WhatsApp number, starting 234')}${f('address','Address','full')}</fieldset>
+      <fieldset class="panel fields"><legend>Social media</legend>${SOCIAL.map(([k,n])=>`<label>${n}<input name="${k}" value="${esc(cfg[k]||'')}" placeholder="Link or username"></label>`).join('')}<p class="full">Leave a box empty and it will not show on the website.</p></fieldset>
       <fieldset class="panel fields"><legend>CEO</legend>${f('ceo','CEO name')}<label>CEO photo<input type="file" accept="image/*" id="ceoUp"></label><label class="full">Message from the CEO<textarea name="ceoMsg" rows="3">${esc(cfg.ceoMsg||'')}</textarea></label></fieldset>
       <div class="row"><button class="btn red">Save changes</button></div></form>`;
   }
